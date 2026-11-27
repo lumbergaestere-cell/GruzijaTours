@@ -1,7 +1,7 @@
 // --- ATTĒLU SLAIDERIS ---
 const bildes = [
     "images/gruzijaslides.jpeg",
-    "images/gruzijaslides2.webp",
+    "images/gruzijaslides2.jpeg",
     "images/gruzija2.jpeg"
 ];
 
