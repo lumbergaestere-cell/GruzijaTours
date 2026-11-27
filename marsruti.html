@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Maršruti - GruzijaTours</title>
+    <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+</head>
+<body>
+
+    <div class="page-wrapper">
+        
+        <!-- AUGŠĒJĀ IZVĒLNE -->
+        <header class="container navbar">
+            <div class="logo-text">GruzijaTours</div>
+            <div class="nav-right">
+                <nav class="menu">
+                    <a href="index.html">Sākums</a>
+                    <a href="par-mums.html">Par mums</a>
+                
+                    <a href="galerija.html">Galerija</a>
+                    <a href="kontakti.html">Kontakti</a>
+                    <a href="vietas.html">Apskates vietas</a>
+                </nav>
+            <!-- VALODU PĀRSLĒDZĒJS -->
+<!-- VALODU PĀRSLĒDZĒJS (arklasi notranslate, lai Google netulkotu pogu nosaukumus) -->
+<div class="lang-switcher notranslate" style="display: flex; gap: 6px; align-items: center; margin-left: 15px;" translate="no">
+    <button onclick="changeLanguage('lv')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇱🇻</button>
+    <button onclick="changeLanguage('ru')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇷🇺</button>
+    <button onclick="changeLanguage('en')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇬🇧</button>
+</div>
+<div id="google_translate_element" style="position: absolute; left: -9999px; top: -9999px;"></div>
+<div id="google_translate_element" style="display: none;"></div>
+            </div>
+        </header>
+
+        <!-- MARŠRUTU SADAĻA -->
+        <section class="container" style="padding: 50px 40px;">
+            <h2 style="font-size: 2rem; color: #0b192c; text-align: center; margin-bottom: 10px;">Gruzija pēc tavām vēlmēm</h2>
+            <p style="text-align: center; color: #475569; margin-bottom: 40px; font-size: 1rem;">Pastāsti, ko vēlies piedzīvot Gruzijā, un mēs izplānosim ceļojumu tavai ģimenei, draugu kompānijai vai jums abiem.</p>
+<!-- Meklēšanasjosla maršrutiem -->
+<div style="display: flex; justify-content: center; margin-bottom: 35px;">
+    <form id="search-form" onsubmit="filterRoutes(event)" style="display: flex; align-items: center; background: #ffffff; border: 2px solid #cbd5e1; border-radius: 30px; padding: 6px 18px; width: 100%; max-width: 450px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <input type="text" id="route-search" oninput="filterRoutes(event)" placeholder="Meklēt maršrutu (piem., Batumi, Rača, 7 dienas)..." style="border: none; outline: none; font-size: 0.95rem; width: 100%; color: #0b192c;">
+        <button type="submit" style="background: none; border: none; cursor: pointer; font-size: 1.1rem;">🔍</button>
+    </form>
+</div>
+     <!-- DIENU FILTRA POGAS -->
+<div id="days-filter" style="display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 35px;">
+    <button type="button" class="filter-btn active" onclick="filterByDays('all', this)" style="background: #0b192c; color: white; border: 1px solid #0b192c; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 0.9rem;">Visi</button>
+    <button type="button" class="filter-btn" onclick="filterByDays('1 diena', this)" style="background: #f1f5f9; color: #0b192c; border: 1px solid #cbd5e1; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 0.9rem;">1 diena</button>
+    <button type="button" class="filter-btn" onclick="filterByDays('3 dienas', this)" style="background: #f1f5f9; color: #0b192c; border: 1px solid #cbd5e1; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 0.9rem;">3 dienas</button>
+    <button type="button" class="filter-btn" onclick="filterByDays('5 dienas', this)" style="background: #f1f5f9; color: #0b192c; border: 1px solid #cbd5e1; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 0.9rem;">5 dienas</button>
+    <button type="button" class="filter-btn" onclick="filterByDays('6 dienas', this)" style="background: #f1f5f9; color: #0b192c; border: 1px solid #cbd5e1; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 0.9rem;">6 dienas</button>
+    <button type="button" class="filter-btn" onclick="filterByDays('7 dienas', this)" style="background: #f1f5f9; color: #0b192c; border: 1px solid #cbd5e1; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 0.9rem;">7 dienas</button>
+    <button type="button" class="filter-btn" onclick="filterByDays('10 dienas', this)" style="background: #f1f5f9; color: #0b192c; border: 1px solid #cbd5e1; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 0.9rem;">10 dienas</button>
+    <button type="button" class="filter-btn" onclick="filterByDays('12 dienas', this)" style="background: #f1f5f9; color: #0b192c; border: 1px solid #cbd5e1; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 0.9rem;">12 dienas</button>
+
+</div>      
+<div style="display: flex; flex-direction: column; gap: 25px;">
+           <!-- "Gruzija tavā tempā" bloks -->
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px; background: #f8fafc; border: 2px dashed #cbd5e1;">
+    <div class="tour-info" style="width: 100%;">
+        <strong style="font-size: 1.3rem; color: #0b192c;">Gruzija tavā tempā · Individuāls maršruts</strong>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">
+            Individuāls ceļojums pa Gruziju pārim, ģimenei vai draugu kompānijai. Varbūt gribas vairāk laika kalnos, nesteidzīgu rītu pie jūras vai vakariņas pie vietējiem saimniekiem? Pastāstiet man, cik dienas būsiet Gruzijā, kurā lidostā iledosiet un ko visvairāk gribētos piedzīvot. Es salikšu maršrutu tieši jūsu kompānijai.
+        </p>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20izveidot%20individuālu%20maršrutu%20Gruzija%20tavā%20tempā" target="_blank" class="whatsapp-btn">Sastādīt savu maršrutu WhatsApp</a>
+</div>     
+              
+    <!-- 1. MARŠRUTS: Pirmoreiz Gruzijā -->
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Pirmoreiz Gruzijā · 7 dienas</strong>
+            <button onclick="toggleDetails('detalas-pirmoreiz')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">
+            No vecpilsētas ieliņām līdz kalnu ceļiem un klintīs izcirstai pilsētai — nedēļa, kurā iepazīsim Gruziju un nogaršosim tās ēdienus.
+        </p>
+
+        <!-- Slēptais pilnais apraksts -->
+        <div id="detalas-pirmoreiz" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Tbilisi.</strong> Sagaidīšu jūs Tbilisi lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, pirmo vakaru pavadīsim pastaigā pa vecpilsētu.</p>
+            <p><strong>2. diena — Tbilisi vecpilsēta.</strong> Izstaigāsim vecpilsētas ieliņas, apskatīsim sēra pirts kvartālu un dosimies pāri Miera tiltam. Vakarā pie kopīga galda nogaršosim gruzīnu ēdienus.</p>
+            <p><strong>3. diena — Mcheta un Boržomi.</strong> No Tbilisi dosimies uz Mchetu un apmeklēsim Svetichoveli katedrāli. Pēcpusdienā pastaigāsim pa Boržomi parku un nogaršosim minerālūdeni. Nakšņosim pie Rabati cietokšņa Ahalcihē.</p>
+            <p><strong>4. diena — Rabati cietoksnis un Vardzijas alu pilsēta.</strong> Rītu sāksim Ahalcihē, kur izstaigāsim Rabati cietoksni. Pēc tam dosimies uz Vardziju un pa kāpnēm un ejām iepazīsim klintī izcirsto pilsētu.</p>
+            <p><strong>5. diena — Ceļš uz Kutaisi.</strong> Pēc brokastīm dosimies uz Kutaisi. Pēcpusdienā apskatīsim Bagrati katedrāli, izstaigāsim vecpilsētu un pāriesim pāri Baltajam tiltam. Nakšņosim Kutaisi.</p>
+            <p><strong>6. diena — Prometeja ala, Gorduli saldumu ražotne un Okaces kanjons.</strong> Rītu sāksim Kutaisi Zaļajā tirgū, pēc tam izstaigāsim Prometeja alu. Tālāk dosimies uz Gordi ciemu, apmeklēsim saldumu ražotni un pastaigāsim pa Okaces kanjonu. Vakarā atgriezīsimies Kutaisi.</p>
+            <p><strong>7. diena — Atvadas no Gruzijas.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju vecpilsētā, pirms dosimies uz lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies jauna vēlme, kopā pielāgosim maršrutu jūsu interesēm un laikapstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20uzzināt%20vairāk%20par%207%20dienu%20maršrutu%20Pirmoreiz%20Gruzijā" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+
+<!-- 2. MARŠRUTS: No Kutaisi uz Batumi un Adžārijas kalniem -->
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">No Kutaisi uz Batumi un Adžārijas kalniem · 5 dienas</strong>
+            <button onclick="toggleDetails('detalas-adzarija')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">
+            Piecās dienās izstaigāsim Batumi vecpilsētu, atpūtīsimies pie Melnās jūras un vienu nakti pavadīsim Adžārijas kalnos.
+        </p>
+
+        <!-- Slēptais pilnais apraksts -->
+        <div id="detalas-adzarija" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ielidošana un iepazīšanās ar Kutaisi.</strong> Sagaidīšu jūs Kutaisi lidostā. Pēc iekārtošanās naktsmītnē izstaigāsim Kutaisi vecpilsētu un apskatīsim Bagrati katedrāli. Nakšņosim Kutaisi.</p>
+            <p><strong>2. diena — Ureki pludmale un vakars Batumi.</strong> No rīta dosimies uz Ureki, kur pastaigāsim gar jūru un atpūtīsimies pludmalē. Pēcpusdienā turpināsim ceļu uz Batumi, izstaigāsim Eiropas laukumu un promenādi līdz skulptūrai «Ali un Nino». Nakšņosim Batumi.</p>
+            <p><strong>3. diena — Ūdenskritums un nakts Adžārijas kalnos.</strong> Dosimies uz Kedas apkārtni, aiziesim līdz Mahunceti ūdenskritumam un apskatīsim karalienes Tamāras akmens arku tiltu. Pusdienās nogaršosim Adžārijas ēdienus, bet vakaru un nakti pavadīsim kalnos.</p>
+            <p><strong>4. diena — Rīts kalnos un vakars Kutaisi.</strong> Pēc nesteidzīgām brokastīm kalnos dosimies uz Kutaisi. Pa ceļam iegriezīsimies Batumi, lai iedzertu kafiju vai pastaigātos gar jūru. Vakarā iekārtosimies naktsmītnē Kutaisi.</p>
+            <p><strong>5. diena — Atvadas no Gruzijas.</strong> Ja lidojuma laiks ļaus, iegriezīsimies Kutaisi Zaļajā tirgū pēc gardumiem līdzi mājās. Pēc tam dosimies uz lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai būs vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20uzzināt%20vairāk%20par%205%20dienu%20maršrutu%20No%20Kutaisi%20uz%20Batumi" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+               
+            </div>
+            <!-- Kutaisi un Rača - 7 dienas -->
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Kutaisi un Rača · 7 dienas</strong>
+            <button onclick="toggleDetails('detalas-kutaisi')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">
+            Aizraujošs 7 dienu ceļojums no Kutaisi un Mocametas klostera līdz Prometheus alas pazemes brīnumiem, Šaori ezeram, unikālajai Ĉaturas pilsētai un Imeretijas vīndariem.
+        </p>
+        
+        <!-- Slēptais pilnais apraksts, kas parādās, uzklikšķinot uz pogas -->
+        <div id="detalas-kutaisi" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. Ierašanās Kutaisi.</strong> Iekārtojamies naktsmītnē. Ja lidojuma laiks ļauj, vakarā dodamies pastaigā gar Rioni upi.</p>
+            <p><strong>2. Kutaisi vecpilsēta un Mocametas klosteris.</strong> Izstaigāsim vecpilsētu un pāriesim pāri Baltajam tiltam. Pēcpusdienā dosimies uz Mocametas klosteri Tskalciteli upes ielejā.</p>
+            <p><strong>3. Prometeja ala un Gorduli saldumu ražotne.</strong> Izstaigāsim Prometeja alu un dosimies uz Gordi ciemu, apmeklēsim tradicionālo gruzīnu saldumu ražotni, vēlēšanās – Okaces kanjons vai Martvili kanjons. Vakarā atgriežamies Kutaisi.</p>
+            <p><strong>4. No Kutaisi uz Raču.</strong> Uzkāpsim Deviņu krustu kalnā un baudīsim apkārtnes skatus. Dosimies uz Šaori ezeru un Mīlestības ūdenskritumu, apmeklēsim Nikortsmindas katedrāli. Nakšņosim Ambrolauri apkārtnē.</p>
+            <p><strong>5. Dodamies uz Oni, Čiaturu un Kakhi baznīcu.</strong> Izstaigāsim Čiaturas centru un uzzināsim par mangānu un vēsturiskajiem gaisa trošu ceļiem. Apmeklēsim viduslaiku baznīcu Kakhī. Vakarā atgriežamies Kutaisi.</p>
+            <p><strong>6. Ciemos pie Imeretijas vīndariem.</strong> Rītu sāksim Kutaisi Zaļajā tirgū. Dodamies uz Sopromadzes vīna darītavu, kur uzklausīsim stāstu par vīna darīšanu un degustēsim vīnus. Pēdējo vakaru pavadīsim Kutaisi.</p>
+            <p><strong>7. Atvadas no Kutaisi.</strong> Brīvs laiks līdz izbraukšanai uz lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">* Ja laikapstākļi mainīs mūsu plānus, kopā pielāgosim maršrutu un izvēlēsimies vietas, kuras jums gribas iepazīt.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20uzzināt%20vairāk%20par%207%20dienu%20maršrutu%20Kutaisi%20un%20Rača." target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+<!-- 3 dienu maršruti -->
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Kutaisi un pazemes brīnumi · 3 dienas</strong>
+            <button onclick="toggleDetails('det-kutaisi-3')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Kutaisi. Apskatīsim Prometeja alu, Gorduli ražotni un Okaces kanjonu.</p>
+        <div id="det-kutaisi-3" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Kutaisi.</strong> Ja ieradīsimies laikus, izstaigāsim vecpilsētu, pāriesim pāri Baltajam tiltam un aiziesim līdz Bagrati katedrālei.</p>
+            <p><strong>2. diena — Ala, Tskaltubo, Gorduli ražotne un Okaces kanjons.</strong> Rītu sāksim ar Prometeja alas vai Baltās alas apmeklējumu, pēc tam dosimies uz Tskaltubo. Tālāk dosimies uz Gordi ciemu, kur apmeklēsim Gorduli saldumu ražotni. Dienas noslēgumā pastaiga pa Okaces kanjonu.</p>
+            <p><strong>3. diena — Zaļais tirgus un mājupceļš.</strong> Ja lidojuma laiks ļaus, iegriezīsimies tirgū pēc garšvielām un gruzīnu saldumiem.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%203%20dienu%20maršrutam%20Kutaisi%20un%20pazemes%20brīnumi" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Batumi un Adžārijas kalni · 3 dienas</strong>
+            <button onclick="toggleDetails('det-batumi-3')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Jūra, kalni, Mahunceti ūdenskritums un Tamāras tilts.</p>
+        <div id="det-batumi-3" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Batumi.</strong> Pirmo vakaru pavadīsim pie Melnās jūras un izstaigāsim promenādi līdz skulptūrai «Ali un Nino».</p>
+            <p><strong>2. diena — Lidmašīnas, ūdenskritums un Tamāras tilts.</strong> Vērosim lidmašīnu nolaišanos Batumi lidostā, dosimies uz Adžārijas kalniem, kur apskatīsim karalienes Tamāras akmens arku tiltu un Mahunceti ūdenskritumu.</p>
+            <p><strong>3. diena — Vēl viens rīts pie jūras.</strong> Ja lidojuma laiks ļaus, pirms došanās uz lidostu vēl pastaigāsim gar jūru.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk, kopā pielāgosim maršrutu jūsu interesēm.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%203%20dienu%20maršrutam%20Batumi%20un%20Adžārijas%20kalni" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Tbilisi un Mcheta · 3 dienas</strong>
+            <button onclick="toggleDetails('det-tbilisi-3')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Galvaspilsētas gaisotne, Džvari klosteris un Svetichoveli katedrāle.</p>
+        <div id="det-tbilisi-3" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Tbilisi.</strong> Izstaigāsim vecpilsētas ieliņas un sēra pirts kvartālu.</p>
+            <p><strong>2. diena — Mcheta un vakars Tbilisi.</strong> Apmeklēsim Džvari klosteri un Svetichoveli katedrāli Mchetā. Pēcpusdienā atgriezīsimies Tbilisi, pāriesim pāri Miera tiltam un nogaršosim gruzīnu ēdienus.</p>
+            <p><strong>3. diena — Mājupceļš.</strong> Kafija vecpilsētā pirms došanās uz Tbilisi lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Maršrutu varam pielāgot jūsu vēlmēm.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%203%20dienu%20maršrutam%20Tbilisi%20un%20Mcheta" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+
+<!-- 4 dienu maršruti -->
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">No Kutaisi līdz Račas kalniem · 4 dienas</strong>
+            <button onclick="toggleDetails('det-raca-4')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Kutaisi. Kalni, Šaori ezers, Nikortsminda un alas.</p>
+        <div id="det-raca-4" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Kutaisi.</strong> Iekārtosimies naktsmītnē un izstaigāsim vecpilsētu.</p>
+            <p><strong>2. diena — Ceļš uz Raču.</strong> Uzkāpsim Deviņu krustu kalnā, dosimies pie Šaori ezera un apmeklēsim Nikortsmindas katedrāli. Nakšņosim Kutaisi.</p>
+            <p><strong>3. diena — Ala, Gorduli un Okaces kanjons.</strong> Prometeja ala vai Baltā ala, Gorduli saldumu ražotne Gordi ciemā un pastaiga pa Okaces kanjonu. Nakšņosim Kutaisi.</p>
+            <p><strong>4. diena — Atvadas no Kutaisi.</strong> Laiks pilsētā, zaļais tirgus un brauciens uz lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Maršruts ir pielāgojams jūsu interesēm.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%204%20dienu%20maršrutam%20No%20Kutaisi%20līdz%20Račas%20kalniem" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Batumi un nakts Adžārijas kalnos · 4 dienas</strong>
+            <button onclick="toggleDetails('det-adzaria-4')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Batumi vecpilsēta un nakts pavadīšana kalnu gaisotnē.</p>
+        <div id="det-adzaria-4" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Batumi.</strong> Pastaiga pa vecpilsētu un promenādi līdz skulptūrai «Ali un Nino».</p>
+            <p><strong>2. diena — Mahunceti ūdenskritums un nakts kalnos.</strong> Apskatīsim Tamāras tiltu un ūdenskritumu, nogaršosim Adžārijas ēdienus un pavadīsim nakti kalnos.</p>
+            <p><strong>3. diena — Rīts kalnos un atgriešanās Batumi.</strong> Baudīsim kalnu ainavas un atgriezīsimies Batumi (pēc izvēles).</p>
+            <p><strong>4. diena — Atvadas no Batumi.</strong> Kafija un došanās uz lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Maršrutu varam pielāgot.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%204%20dienu%20maršrutam%20Batumi%20un%20Adžārijas%20kalni" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Tbilisi, Mcheta un Kahetija · 4 dienas</strong>
+            <button onclick="toggleDetails('det-tbilisi-kahetija-4')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Galvaspilsēta, Ananuri, Svetichoveli un Kahetijas vīna dārzi.</p>
+        <div id="det-tbilisi-kahetija-4" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Tbilisi.</strong> Pastaiga pa vecpilsētu un sēra pirtīm.</p>
+            <p><strong>2. diena — Mchetas dievnami un Ananuri.</strong> Svetichoveli katedrāle, Džvari klosteris un Ananuri cietoksnis pie Žinvali ūdenskrātuves.</p>
+            <p><strong>3. diena — Bodbe, Signagi un Kahetijas vīni.</strong> Bodbes klosteris, Signagi ieliņas un viesošanās pie vietējiem vīndariem.</p>
+            <p><strong>4. diena — Atvadas no Gruzijas.</strong> Brauciens uz Tbilisi lidostu atbilstoši lidojuma laikam.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Pielāgosim maršrutu jūsu vēlmēm.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%204%20dienu%20maršrutam%20Tbilisi,%20Mcheta%20un%20Kahetija" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+
+<!-- 5 dienu maršruti -->
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">No Tbilisi līdz Kaukāza virsotnēm · 5 dienas</strong>
+            <button onclick="toggleDetails('det-kaukazs-5')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Tbilisi, «Gruzijas hronika», Ananuri, Gudauri un Stepancminda (Gergeti).</p>
+        <div id="det-kaukazs-5" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Tbilisi.</strong> Sagatavošanās ceļojumam un naktsmītne.</p>
+            <p><strong>2. diena — Gruzijas hronika un Tbilisi vecpilsēta.</strong> Monuments «Gruzijas hronika», vecpilsētas ieliņas un sēra pirtis.</p>
+            <p><strong>3. diena — Ceļš uz Kaukāza kalniem.</strong> Ananuri cietoksnis, Gudauri apkārtne un nakts Stepancmindā.</p>
+            <p><strong>4. diena — Gergeti un atgriešanās Tbilisi.</strong> Gergeti Trīsvienības baznīca un ceļš atpakaļ uz Tbilisi.</p>
+            <p><strong>5. diena — Mājupceļš.</strong> Brauciens uz Tbilisi lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Maršruts ir elastīgs un pielāgojams.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%205%20dienu%20maršrutam%20No%20Tbilisi%20līdz%20Kaukāza%20virsotnēm" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Batumi, Šekvetili un Adžārijas kalni · 5 dienas</strong>
+            <button onclick="toggleDetails('det-batumi-5')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Dendroloģiskais parks, Ureki magnētiskās pludmales un kalni.</p>
+        <div id="det-batumi-5" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Batumi.</strong> Pastaiga pa promenādi.</p>
+            <p><strong>2. diena — Šekvetili un Ureki.</strong> Šekvetili dendroloģiskais parks un atpūta Ureki pludmalē.</p>
+            <p><strong>3. diena — Mahunceti ūdenskritums un Tamāras tilts.</strong> Adžārijas kalni un nakts Keda apkārtnē.</p>
+            <p><strong>4. diena — Rīts kalnos un Batumi.</strong> Eiropas laukums un promenāde līdz «Ali un Nino».</p>
+            <p><strong>5. diena — Atvadas no Adžārijas.</strong> Brauciens uz Batumi lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Maršrutu varam pielāgot.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%205%20dienu%20maršrutam%20Batumi,%20Šekvetili%20un%20Adžārijas%20kalni" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Kutaisi un apkārtnes atklājumi · 5 dienas</strong>
+            <button onclick="toggleDetails('det-kutaisi-5')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Kutaisi. Alas, kanjoni, Čiatura, vīna darītavas.</p>
+        <div id="det-kutaisi-5" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās un iepazīšanās ar Kutaisi.</strong> Bagrati katedrāle un vecpilsēta.</p>
+            <p><strong>2. diena — Ala, Gorduli un Okaces kanjons.</strong> Prometeja ala un Gorduli saldumu ražotne.</p>
+            <p><strong>3. diena — Čiatura un Kackhi.</strong> Čiaturas centrs, vagoniņi un Kackhi baznīca.</p>
+            <p><strong>4. diena — Mocameta un ciemošanās pie vīndariem.</strong> Mocametas klosteris un Sopromadzes vīna darītava.</p>
+            <p><strong>5. diena — Zaļais tirgus un mājupceļš.</strong> Garšvielas un gruzīnu saldumi pirms lidostas.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Maršrutu pielāgosim jūsu vēlmēm.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%205%20dienu%20maršrutam%20Kutaisi%20un%20apkārtnes%20atklājumi" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+<!-- 7 dienu maršruti -->
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Batumi un Svanetija · 7 dienas</strong>
+            <button onclick="toggleDetails('det-svanetija-7')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Batumi lidostā. Nakšņosim Batumi, Mestijā un Ušguli.</p>
+        <div id="det-svanetija-7" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās un iepazīšanās ar Batumi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, izstaigāsim vecpilsētu un promenādi līdz skulptūrai «Ali un Nino». Nakšņosim Batumi.</p>
+            <p><strong>2. diena — Ceļā uz Svanetiju.</strong> Pēc brokastīm dosimies caur Zugdidi uz Mestiju. Pa ceļam piestāsim pie Enguri dambja un atvēlēsim laiku pusdienām un atpūtai. Vakarā ieradīsimies Mestijā, kur arī nakšņosim.</p>
+            <p><strong>3. diena — Mestija un Hatsvali kalnu skati.</strong> Izstaigāsim Mestiju un apskatīsim svanu torņus. Ja pacēlājs darbosies un laikapstākļi ļaus, dosimies uz Hatsvali baudīt kalnu panorāmu. Nakšņosim Mestijā.</p>
+            <p><strong>4. diena — Ušguli un vakars kalnu ciemā.</strong> Dosimies uz Ušguli, pa ceļam piestājot pie kalnu skatiem. Izstaigāsim ciemu ieliņas starp svanu torņiem un vakaru pavadīsim pie kopīga vakariņu galda. Nakšņosim Ušguli.</p>
+            <p><strong>5. diena — Rīts Ušguli un atgriešanās Mestijā.</strong> Pēc brokastīm vēl dosimies pastaigā pa ciemiem. Pēcpusdienā atgriezīsimies Mestijā, kur pavadīsim pēdējo nakti Svanetijā.</p>
+            <p><strong>6. diena — No kalniem atpakaļ uz Batumi.</strong> Pēc brokastīm dosimies lejup no kalniem. Dienu atvēlēsim pārbraucienam ar pusdienu un atpūtas pieturām. Pēdējo vakaru un nakti pavadīsim Batumi.</p>
+            <p><strong>7. diena — Atvadas no Gruzijas.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju vai pastaigāsim gar jūru. Pēc tam dosimies uz Batumi lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem. Braucienu un nakšņošanu Ušguli pielāgosim arī ceļa apstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%207%20dienu%20maršrutam%20Batumi%20un%20Svanetija" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">No Tbilisi līdz Bahmaro un Adžārijas kalniem · 7 dienas</strong>
+            <button onclick="toggleDetails('det-tbilisi-bahmaro-7')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Tbilisi lidostā. Gurija, Bahmaro, Adžārijas kalni un Batumi.</p>
+        <div id="det-tbilisi-bahmaro-7" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Tbilisi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, izstaigāsim vecpilsētu. Nakšņosim Tbilisi.</p>
+            <p><strong>2. diena — Ceļā uz Bahmaro.</strong> Pēc agrām brokastīm dosimies uz Guriju un tālāk uz Bahmaro. Dienu atvēlēsim pārbraucienam ar pusdienu un atpūtas pieturām. Nakšņosim Bahmaro.</p>
+            <p><strong>3. diena — Nesteidzīga diena Bahmaro.</strong> Dosimies pastaigās pa kalnu takām un atstāsim laiku atpūtai. Ja laikapstākļi ļaus, vakarā vērosim saulrietu kalnos. Nakšņosim Bahmaro.</p>
+            <p><strong>4. diena — No Bahmaro uz Mahunceti.</strong> Pēc brokastīm dosimies uz Adžāriju. Iekārtosimies naktsmītnē Mahunceti apkārtnē un vakaru pavadīsim kalnos.</p>
+            <p><strong>5. diena — Ūdenskritums, Tamāras tilts un Batumi.</strong> Apmeklēsim Mahunceti ūdenskritumu un karalienes Tamāras akmens tiltu. Pēcpusdienā dosimies uz Batumi, kur izstaigāsim promenādi līdz skulptūrai «Ali un Nino». Nakšņosim Batumi.</p>
+            <p><strong>6. diena — Atgriešanās Tbilisi.</strong> Pēc brokastīm dosimies uz galvaspilsētu. Dienu atvēlēsim garākam pārbraucienam ar atpūtas un pusdienu pieturām. Nakšņosim Tbilisi.</p>
+            <p><strong>7. diena — Mājupceļš.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju pilsētā pirms došanās uz Tbilisi lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%207%20dienu%20maršrutam%20No%20Tbilisi%20līdz%20Bahmaro%20un%20Adžārijas%20kalniem" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">No jūras līdz Bahmaro un Adžārijas kalniem · 7 dienas</strong>
+            <button onclick="toggleDetails('det-jura-bahmaro-7')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Batumi lidostā. Batumi, Bahmaro kalni un Adžārija.</p>
+        <div id="det-jura-bahmaro-7" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Batumi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, izstaigāsim promenādi līdz skulptūrai «Ali un Nino». Nakšņosim Batumi.</p>
+            <p><strong>2. diena — Ceļš uz Bahmaro.</strong> Dosimies cauri Gurijai uz Bahmaro. Pēc iekārtošanās naktsmītnē iziesim pastaigā un pirmo vakaru pavadīsim kalnos. Nakšņosim Bahmaro.</p>
+            <p><strong>3. diena — Diena Bahmaro.</strong> Nesteidzīgi izstaigāsim kalnu takas un atpūtīsimies. Ja laikapstākļi ļaus, vakarā dosimies vērot saulrietu kalnos. Nakšņosim Bahmaro.</p>
+            <p><strong>4. diena — No Bahmaro uz Adžārijas kalniem.</strong> Pēc brokastīm dosimies lejup no kalniem un turpināsim ceļu uz Mahunceti apkārtni. Pa ceļam piestāsim pusdienām un atpūtai. Nakšņosim Adžārijas kalnos.</p>
+            <p><strong>5. diena — Mahunceti ūdenskritums un Tamāras tilts.</strong> Aiziesim līdz ūdenskritumam, apskatīsim karalienes Tamāras akmens tiltu un nogaršosim Adžārijas ēdienus. Vēl vienu vakaru un nakti pavadīsim kalnos.</p>
+            <p><strong>6. diena — Atgriešanās Batumi.</strong> Pēc brokastīm dosimies uz Batumi. Izstaigāsim vecpilsētu un Eiropas laukumu, atstājot laiku arī atpūtai pie jūras. Nakšņosim Batumi.</p>
+            <p><strong>7. diena — Atvadas no Gruzijas.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju vai pastaigāsim gar jūru. Pēc tam dosimies uz Batumi lidostu.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%207%20dienu%20maršrutam%20No%20jūras%20līdz%20Bahmaro%20un%20Adžārijas%20kalniem" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Batumi, Bahmaro un Adžārijas kalni · 7 dienas</strong>
+            <button onclick="toggleDetails('det-batumi-bahmaro-7')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Batumi lidostā. Nakšņosim Batumi, Bahmaro un Mahunceti apkārtnē.</p>
+        <div id="det-batumi-bahmaro-7" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Batumi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, izstaigāsim promenādi līdz skulptūrai «Ali un Nino». Nakšņosim Batumi.</p>
+            <p><strong>2. diena — Ureki, Šekvetili un ceļš uz Bahmaro.</strong> Rītu sāksim Ureki pludmalē, pēc tam apmeklēsim Šekvetili dendroloģisko parku. Tālāk dosimies uz Bahmaro, kur pavadīsim vakaru un nakti.</p>
+            <p><strong>3. diena — Diena Bahmaro kalnos.</strong> Pēc brokastīm dosimies pastaigās pa kalnu takām un atstāsim laiku atpūtai. Ja laikapstākļi ļaus, vakarā dosimies vērot saulrietu. Nakšņosim Bahmaro.</p>
+            <p><strong>4. diena — No Bahmaro uz Mahunceti.</strong> Pēc brokastīm dosimies lejup no kalniem un turpināsim ceļu uz Adžāriju. Pa ceļam piestāsim pusdienām un atpūtai. Vakaru un nakti pavadīsim Mahunceti apkārtnē.</p>
+            <p><strong>5. diena — Mahunceti ūdenskritums un Tamāras tilts.</strong> Aiziesim līdz ūdenskritumam, apskatīsim karalienes Tamāras akmens tiltu un nogaršosim Adžārijas ēdienus. Vēl vienu nakti pavadīsim kalnos.</p>
+            <p><strong>6. diena — Atgriešanās Batumi.</strong> Pēc brokastīm dosimies uz Batumi. Izstaigāsim vecpilsētas ieliņas, Eiropas un Pjacas laukumu, bet pēcpusdienā būs laiks atpūtai pie jūras. Nakšņosim Batumi.</p>
+            <p><strong>7. diena — Atvadas no Gruzijas.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju vai pastaigāsim gar jūru. Pēc tam dosimies uz Batumi lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%207%20dienu%20maršrutam%20Batumi,%20Bahmaro%20un%20Adžārijas%20kalni" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Tbilisi un apkārtnes atklājumi · 7 dienas</strong>
+            <button onclick="toggleDetails('det-tbilisi-apkartne-7')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Tbilisi lidostā. Nakšņosim Tbilisi, Mchetā, Signagi un Gudauri vai Kazbegi.</p>
+        <div id="det-tbilisi-apkartne-7" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Tbilisi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, pirmo vakaru pavadīsim pastaigā pa vecpilsētu.</p>
+            <p><strong>2. diena — Gruzijas hronika un vecpilsēta.</strong> Apmeklēsim monumentu «Gruzijas hronika», pēc tam izstaigāsim vecpilsētas ieliņas un sēra pirts kvartālu. Pāriesim pāri Miera tiltam un vakarā nogaršosim gruzīnu ēdienus.</p>
+            <p><strong>3. diena — Mchetas dievnami un vakars senpilsētā.</strong> Dosimies uz Džvari klosteri, no kura paveras skats uz divu upju sateku. Apmeklēsim Svetichoveli katedrāli un Samtavro klosteri, izstaigāsim Mchetas ieliņas un baudīsim nesteidzīgu vakaru. Nakšņosim Mchetā.</p>
+            <p><strong>4. diena — Bodbe, Signagi un Kahetijas vīni.</strong> Pēc brokastīm Mchetā dosimies uz Kahetiju. Apmeklēsim Bodbes klosteri, izstaigāsim Signagi un baudīsim skatus uz Alazani ieleju. Pēc iepriekšējas vienošanās viesosimies vīna darītavā un nogaršosim vietējos vīnus. Nakšņosim Signagi.</p>
+            <p><strong>5. diena — Ananuri un Gudauri kalnu skati.</strong> No Signagi dosimies uz kalniem. Piestāsim pie Žinvali ūdenskrātuves, apskatīsim Ananuri cietokšņa kompleksu un turpināsim ceļu uz Gudauri apkārtni. Pa ceļam būs pieturas kalnu skatiem un pusdienām. Nakšņosim Gudauri vai Kazbegi.</p>
+            <p><strong>6. diena — Upliscihes alu pilsēta un Gori.</strong> Pēc brokastīm dosimies prom no kalniem uz Upliscihi, kur izstaigāsim klintīs izcirstās ejas, telpas un kāpnes. Pēc tam iegriezīsimies Gori, pastaigāsim pa pilsētas centru un apskatīsim cietoksni no pakājes. Pēdējo vakaru un nakti pavadīsim Tbilisi.</p>
+            <p><strong>7. diena — Atvadas no Gruzijas.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju vai iegādāsimies gardumus līdzi mājās. Pēc tam dosimies uz Tbilisi lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%207%20dienu%20maršrutam%20Tbilisi%20un%20apkārtnes%20atklājumi" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+<!-- 6 dienu maršruti -->
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Vecpilsētas, vīna pagrabi un klintīs izcirsta pilsēta · 6 dienas</strong>
+            <button onclick="toggleDetails('det-vina-pagrabi-6')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Tbilisi. Tbilisi vecpilsēta, Signagi vīna darītavas, Mcheta un Upliscihe.</p>
+        <div id="det-vina-pagrabi-6" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Tbilisi.</strong> Iekārtosimies naktsmītnē un, ja atliek laiks, iziesim vakara pastaigā.</p>
+            <p><strong>2. diena — Tbilisi vecpilsēta.</strong> Izstaigāsim sēra pirts kvartālu, vecpilsētas ieliņas un Miera tiltu. Vakarā baudīsim gruzīnu vakariņas.</p>
+            <p><strong>3. diena — Bodbe un Signagi.</strong> Apmeklēsim Bodbes klosteri un izstaigāsim Signagi ieliņas. Vakaru un nakti pavadīsim Signagi.</p>
+            <p><strong>4. diena — Ciemos pie vīndariem.</strong> Pēc iepriekšējas vienošanās apmeklēsim vīna darītavu un nogaršosim vietējos vīnus. Vakarā atgriezīsimies Signagi, kur pavadīsim vēl vienu nakti.</p>
+            <p><strong>5. diena — Mcheta un Upliscihe.</strong> Pēc brokastīm dosimies prom no Signagi. Apmeklēsim Svetichoveli katedrāli Mchetā un izstaigāsim klintīs izcirsto Upliscihes pilsētu. Vakarā ieradīsimies Tbilisi, kur nakšņosim.</p>
+            <p><strong>6. diena — Atvadas no Tbilisi.</strong> Brīvs laiks līdz izbraukšanai uz lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%206%20dienu%20maršrutam%20Vecpilsētas,%20vīna%20pagrabi%20un%20klintīs%20izcirsta%20pilsēta" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Kutaisi un apkārtnes atklājumi · 6 dienas</strong>
+            <button onclick="toggleDetails('det-kutaisi-6')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Kutaisi. Visas naktis pavadīsim Kutaisi, apskatot alas, kanjonus, Čiaturu un vīna darītavas.</p>
+        <div id="det-kutaisi-6" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās un iepazīšanās ar Kutaisi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, izstaigāsim vecpilsētu, pāriesim pāri Baltajam tiltam un apskatīsim Bagrati katedrāli.</p>
+            <p><strong>2. diena — Pazemes ala un Tskaltubo.</strong> Apmeklēsim Prometeja alu vai Balto alu, pēc tam iepazīsim Tskaltubo kūrortpilsētu un izstaigāsim tās parku. Vakarā atgriezīsimies Kutaisi.</p>
+            <p><strong>3. diena — Gorduli saldumi un Okaces kanjons.</strong> Dosimies uz Gordi ciemu un apmeklēsim Gorduli saldumu ražotni. Pēc tam izstaigāsim Okaces kanjona taku, baudot skatus uz aizu un apkārtējiem mežiem.</p>
+            <p><strong>4. diena — Čiatura un Kackhi.</strong> Izstaigāsim Čiaturas centru, iepazīsim pilsētas kalnrūpniecības vēsturi un izbrauksim ar vagoniņiem. Pēc tam apmeklēsim Kackhi baznīcu. Vakarā atgriezīsimies Kutaisi.</p>
+            <p><strong>5. diena — Zaļais tirgus, Mocameta un Sopromadzes vīni.</strong> Rītu sāksim Kutaisi Zaļajā tirgū, pēc tam apmeklēsim Mocametas klosteri virs upes ielejas. Pēcpusdienā viesosimies Sopromadzes vīna darītavā, uzklausīsim saimnieku stāstus un nogaršosim viņu darinātos vīnus.</p>
+            <p><strong>6. diena — Atvadas no Kutaisi.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju vecpilsētā vai iegādāsimies gardumus līdzi mājās. Pēc tam dosimies uz lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%206%20dienu%20maršrutam%20Kutaisi%20un%20apkārtnes%20atklājumi" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Batumi un Adžārijas atklājumi · 6 dienas</strong>
+            <button onclick="toggleDetails('det-batumi-adzarija-6')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Batumi. Šekvetili, Ureki, Mahunceti ūdenskritums, nakts kalnos un Gonio cietoksnis.</p>
+        <div id="det-batumi-adzarija-6" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Batumi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, pirmo vakaru pavadīsim pastaigā pa promenādi līdz skulptūrai «Ali un Nino».</p>
+            <p><strong>2. diena — Šekvetili un Ureki.</strong> Izstaigāsim Šekvetili dendroloģisko parku, bet pēcpusdienu pavadīsim Ureki pludmalē. Būs laiks pastaigai gar jūru un nesteidzīgai atpūtai. Vakarā atgriezīsimies Batumi.</p>
+            <p><strong>3. diena — Mahunceti ūdenskritums un Tamāras tilts.</strong> Dosimies Adžārijas kalnos, aiziesim līdz Mahunceti ūdenskritumam un apskatīsim karalienes Tamāras akmens tiltu. Nogaršosim Adžārijas ēdienus, bet vakaru un nakti pavadīsim Kedas apkārtnē.</p>
+            <p><strong>4. diena — Rīts kalnos un Batumi vecpilsēta.</strong> Pēc brokastīm vēl baudīsim kalnu ainavas, tad dosimies atpakaļ uz Batumi. Nakšņosim Batumi.</p>
+            <p><strong>5. diena — Gonio un lidmašīnas virs piekrastes.</strong> Apmeklēsim Gonio cietoksni un atstāsim laiku atpūtai pie jūras. Ja lidojumu laiki sakritīs ar mūsu izbraucienu, pavērosim, kā lidmašīnas nolaižas Batumi lidostā. Pēdējo vakaru pavadīsim Batumi.</p>
+            <p><strong>6. diena — Atvadas no Adžārijas.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju vai pastaigāsim gar jūru. Pēc tam dosimies uz Batumi lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%206%20dienu%20maršrutam%20Batumi%20un%20Adžārijas%20atklājumi" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">No Tbilisi līdz Batumi · 6 dienas</strong>
+            <button onclick="toggleDetails('det-tbilisi-batumi-6')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums Tbilisi lidostā, noslēgums Batumi lidostā. Tbilisi, Mcheta, Kutaisi, Okaces kanjons un Batumi.</p>
+        <div id="det-tbilisi-batumi-6" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Tbilisi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, pirmo vakaru pavadīsim pastaigā pa vecpilsētu.</p>
+            <p><strong>2. diena — Gruzijas hronika un Tbilisi vecpilsēta.</strong> Apmeklēsim monumentu «Gruzijas hronika», izstaigāsim vecpilsētas ieliņas un sēra pirts kvartālu, kā arī pāriesim pāri Miera tiltam. Nakšņosim Tbilisi.</p>
+            <p><strong>3. diena — Mcheta un ceļš uz Kutaisi.</strong> Apmeklēsim Svetichoveli katedrāli un Džvari klosteri, pēc tam dosimies uz Kutaisi. Vakarā izstaigāsim vecpilsētu un pāriesim pāri Baltajam tiltam. Nakšņosim Kutaisi.</p>
+            <p><strong>4. diena — Ala, Gorduli un Okaces kanjons.</strong> Rītu sāksim ar Prometeja alas vai Baltās alas apmeklējumu. Tālāk dosimies uz Gordi ciemu, kur apmeklēsim Gorduli saldumu ražotni. Dienu noslēgsim ar pastaigu Okaces kanjonā. Nakšņosim Kutaisi.</p>
+            <p><strong>5. diena — No Kutaisi uz Batumi.</strong> No rīta dosimies uz Batumi. Izstaigāsim vecpilsētu un Eiropas laukumu, dosimies pa promenādi līdz skulptūrai «Ali un Nino». Nakšņosim Batumi.</p>
+            <p><strong>6. diena — Atvadas no Batumi.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju vai pastaigāsim gar jūru. Pēc tam dosimies uz Batumi lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%206%20dienu%20maršrutam%20No%20Tbilisi%20līdz%20Batumi" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">No Batumi līdz Svanetijas kalniem · 6 dienas</strong>
+            <button onclick="toggleDetails('det-batumi-svanetija-6')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Batumi lidostā. No Melnās jūras piekrastes līdz Svanetijas torņiem, Mestijai un Ušguli.</p>
+        <div id="det-batumi-svanetija-6" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Batumi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, izstaigāsim promenādi līdz skulptūrai «Ali un Nino». Nakšņosim Batumi.</p>
+            <p><strong>2. diena — Ceļā uz Mestiju.</strong> Pēc brokastīm dosimies uz Svanetiju caur Zugdidi, pa ceļam piestājot pie Enguri dambja. Dienu atvēlēsim pārbraucienam ar atpūtas un skatu pieturām. Vakarā ieradīsimies Mestijā, kur arī nakšņosim.</p>
+            <p><strong>3. diena — Mestija un kalnu skati.</strong> Izstaigāsim Mestiju un apskatīsim svanu torņus. Ja pacēlājs darbosies un laikapstākļi ļaus, dosimies uz Hatsvali baudīt kalnu panorāmu. Nakšņosim Mestijā.</p>
+            <p><strong>4. diena — Ušguli kalnu ciemi.</strong> Ja ceļa apstākļi ļaus, dosimies izbraucienā uz Ušguli. Izstaigāsim ciemu ieliņas starp svanu torņiem un baudīsim kalnu ainavas. Vakarā atgriezīsimies Mestijā.</p>
+            <p><strong>5. diena — No Svanetijas atpakaļ pie jūras.</strong> Pēc brokastīm dosimies uz Batumi. Pa ceļam piestāsim atpūtai un pusdienām. Pēdējo vakaru un nakti pavadīsim Batumi.</p>
+            <p><strong>6. diena — Atvadas no Batumi.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju vai pastaigāsim gar jūru. Pēc tam dosimies uz lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem. Ja ceļš uz Ušguli nebūs piemērots izbraucienam, dienu pavadīsim Mestijā un tās apkārtnē.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%206%20dienu%20maršrutam%20No%20Batumi%20līdz%20Svanetijas%20kalniem" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">No jūras līdz Bahmaro un Adžārijas kalniem · 6 dienas</strong>
+            <button onclick="toggleDetails('det-jura-bahmaro-6')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Batumi lidostā. Batumi, Bahmaro kalni un Mahunceti apkārtne.</p>
+        <div id="det-jura-bahmaro-6" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Batumi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, izstaigāsim promenādi un vecpilsētu. Nakšņosim Batumi.</p>
+            <p><strong>2. diena — Ceļš uz Bahmaro.</strong> Dosimies cauri Gurijai uz Bahmaro. Pēc iekārtošanās naktsmītnē iziesim pastaigā un pirmo vakaru pavadīsim kalnos. Nakšņosim Bahmaro.</p>
+            <p><strong>3. diena — Nesteidzīga diena Bahmaro.</strong> Dienu veltīsim pastaigām pa kalnu takām un atpūtai. Ja laikapstākļi ļaus, vakarā dosimies vērot saulrietu. Vēl vienu nakti pavadīsim Bahmaro.</p>
+            <p><strong>4. diena — No Bahmaro uz Mahunceti.</strong> Pēc brokastīm dosimies lejup no kalniem un turpināsim ceļu uz Adžāriju. Apskatīsim karalienes Tamāras akmens tiltu un aiziesim līdz Mahunceti ūdenskritumam. Nakšņosim Mahunceti apkārtnē.</p>
+            <p><strong>5. diena — Rīts Adžārijas kalnos un Batumi.</strong> Pēc nesteidzīgām brokastīm vēl baudīsim kalnu ainavas, tad atgriezīsimies Batumi. Pēcpusdienā būs laiks jūrai, kafijai un pastaigai pa pilsētu. Nakšņosim Batumi.</p>
+            <p><strong>6. diena — Atvadas no Gruzijas.</strong> Brīvs laiks līdz izbraukšanai uz Batumi lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%206%20dienu%20maršrutam%20No%20jūras%20līdz%20Bahmaro%20un%20Adžārijas%20kalniem" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">No Tbilisi līdz Bahmaro un Adžārijas kalniem · 6 dienas</strong>
+            <button onclick="toggleDetails('det-tbilisi-bahmaro-6')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Tbilisi lidostā. Tbilisi, Bahmaro kalni, Mahunceti un Batumi.</p>
+        <div id="det-tbilisi-bahmaro-6" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Tbilisi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, izstaigāsim vecpilsētu. Nakšņosim Tbilisi.</p>
+            <p><strong>2. diena — Ceļā uz Bahmaro.</strong> Pēc agrām brokastīm dosimies uz Guriju un tālāk uz Bahmaro. Šo dienu atvēlēsim garākam pārbraucienam ar pusdienu un atpūtas pieturām. Nakšņosim Bahmaro.</p>
+            <p><strong>3. diena — Rīts Bahmaro un ceļš uz Adžāriju.</strong> Pēc brokastīm iziesim nelielā pastaigā, tad dosimies uz Mahunceti apkārtni. Vakaru un nakti pavadīsim Adžārijas kalnos.</p>
+            <p><strong>4. diena — Mahunceti, Tamāras tilts un Batumi.</strong> Apmeklēsim Mahunceti ūdenskritumu un karalienes Tamāras akmens tiltu. Pēc tam dosimies uz Batumi, kur vakarā izstaigāsim promenādi līdz skulptūrai «Ali un Nino». Nakšņosim Batumi.</p>
+            <p><strong>5. diena — Atgriešanās Tbilisi.</strong> Pēc brokastīm dosimies atpakaļ uz galvaspilsētu. Dienu atvēlēsim pārbraucienam ar atpūtas un pusdienu pieturām. Nakšņosim Tbilisi.</p>
+            <p><strong>6. diena — Mājupceļš.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju pilsētā pirms došanās uz Tbilisi lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%206%20dienu%20maršrutam%20No%20Tbilisi%20līdz%20Bahmaro%20un%20Adžārijas%20kalniem" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Kutaisi un Rietumgruzijas atklājumi · 7 dienas</strong>
+            <button onclick="toggleDetails('det-kutaisi-rietumgruzija-7')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Kutaisi lidostā. Visas naktis pavadīsim Kutaisi, apskatot alas, kanjonus, Nokalakevi avotus, Čiaturu un vīna darītavas.</p>
+        <div id="det-kutaisi-rietumgruzija-7" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Kutaisi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, izstaigāsim vecpilsētu, pāriesim pāri Baltajam tiltam un apskatīsim Bagrati katedrāli.</p>
+            <p><strong>2. diena — Mocameta un Tskaltubo.</strong> Apmeklēsim Mocametas klosteri virs Tskalciteli upes ielejas. Pēc tam dosimies uz Tskaltubo, kur izstaigāsim kūrortparku un iepazīsim pilsētu. Vakarā atgriezīsimies Kutaisi.</p>
+            <p><strong>3. diena — Ala, Gorduli un Okaces kanjons.</strong> Rītu sāksim ar Prometeja alas vai Baltās alas apmeklējumu. Tālāk dosimies uz Gordi ciemu, kur apmeklēsim Gorduli saldumu ražotni. Dienu noslēgsim ar pastaigu Okaces kanjonā.</p>
+            <p><strong>4. diena — Nokalakevi sēra ūdeņi, Baldas kanjons un Kadkhu ūdenskritums.</strong> Dosimies pie Nokalakevi karstajiem sēra ūdens avotiem. Pēc tam apskatīsim Baldas kanjonu un dosimies pastaigā līdz Kadkhu ūdenskritumam. Vakarā atgriezīsimies Kutaisi.</p>
+            <p><strong>5. diena — Čiatura un Kackhi.</strong> No Kutaisi dosimies uz Čiaturu. Izstaigāsim pilsētas centru, iepazīsim tās kalnrūpniecības vēsturi un izbrauksim ar vagoniņiem. Pēc tam apmeklēsim Kackhi baznīcu. Vakarā atgriezīsimies Kutaisi.</p>
+            <p><strong>6. diena — Zaļais tirgus un Sopromadzes vīni.</strong> Rītu sāksim Kutaisi Zaļajā tirgū, kur līdzās garšvielām atradīsim vietējos sierus un gruzīnu saldumus. Pēc tam viesosimies Sopromadzes vīna darītavā, uzklausīsim saimnieku stāstus un nogaršosim viņu darinātos vīnus. Pēdējo vakaru pavadīsim Kutaisi.</p>
+            <p><strong>7. diena — Atvadas no Gruzijas.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju vecpilsētā vai iegādāsimies gardumus līdzi mājās. Pēc tam dosimies uz Kutaisi lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%207%20dienu%20maršrutam%20Kutaisi%20un%20Rietumgruzijas%20atklājumi" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">No Tbilisi līdz Kutaisi · 7 dienas</strong>
+            <button onclick="toggleDetails('det-tbilisi-kutaisi-7')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums Tbilisi lidostā, noslēgums Kutaisi lidostā. Trīs naktis pavadīsim Tbilisi, trīs — Kutaisi.</p>
+        <div id="det-tbilisi-kutaisi-7" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Tbilisi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, pirmo vakaru pavadīsim pastaigā pa vecpilsētu </p>
+            <p><strong>2. diena — Gruzijas hronika un Tbilisi vecpilsēta.</strong> Apmeklēsim monumentu «Gruzijas hronika», izstaigāsim vecpilsētas ieliņas un sēra pirts kvartālu. Pāriesim pāri Miera tiltam un vakarā nogaršosim gruzīnu ēdienus </p>
+            <p><strong>3. diena — Bodbe, Signagi un Kahetijas vīni.</strong> Dosimies uz Bodbes klosteri, izstaigāsim Signagi un baudīsim skatus uz Alazani ieleju. Pēc iepriekšējas vienošanās viesosimies pie vietējiem vīndariem. Nakšņojam Mchetā </p>
+            <p><strong>4. diena — Mcheta un ceļš uz Kutaisi.</strong> Apmeklēsim Džvari klosteri un Svetichoveli katedrāli, pēc tam turpināsim ceļu uz Kutaisi. Vakarā izstaigāsim vecpilsētu un pāriesim pāri Baltajam tiltam. Nakšņosim Kutaisi </p>
+            <p><strong>5. diena — Ala, Gorduli un Okaces kanjons.</strong> Rītu sāksim ar Prometeja alas vai Baltās alas apmeklējumu. Tālāk dosimies uz Gordi ciemu, kur apmeklēsim Gorduli saldumu ražotni. Dienu noslēgsim ar pastaigu Okaces kanjonā </p>
+            <p><strong>6. diena — Zaļais tirgus, Mocameta un Sopromadzes vīni.</strong> Rītu sāksim Kutaisi Zaļajā tirgū, pēc tam apmeklēsim Mocametas klosteri virs upes ielejas. Pēcpusdienā viesosimies Sopromadzes vīna darītavā, uzklausīsim saimnieku stāstus un nogaršosim viņu darinātos vīnus. Pēdējo vakaru pavadīsim Kutaisi </p>
+            <p><strong>7. diena — Atvadas no Gruzijas.</strong> Ja lidojuma laiks ļaus, apskatīsim Bagrati katedrāli vai vēl iedzersim kafiju vecpilsētā. Pēc tam dosimies uz Kutaisi lidostu </p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem </p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%207%20dienu%20maršrutam%20No%20Tbilisi%20līdz%20Kutaisi" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">No Kutaisi līdz Batumi · 7 dienas</strong>
+            <button onclick="toggleDetails('det-kutaisi-batumi-7')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums Kutaisi lidostā, noslēgums Batumi lidostā. Trīs naktis pavadīsim Kutaisi, vienu — Adžārijas kalnos, divas — Batumi.</p>
+        <div id="det-kutaisi-batumi-7" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Kutaisi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, izstaigāsim vecpilsētu, pāriesim pāri Baltajam tiltam un apskatīsim Bagrati katedrāli </p>
+            <p><strong>2. diena — Ala, Gorduli un Okaces kanjons.</strong> Rītu sāksim ar Prometeja alas vai Baltās alas apmeklējumu. Tālāk dosimies uz Gordi ciemu, kur apmeklēsim Gorduli saldumu ražotni. Dienu noslēgsim ar pastaigu Okaces kanjonā. Nakšņosim Kutaisi </p>
+            <p><strong>3. diena — Zaļais tirgus, Mocameta un Sopromadzes vīni.</strong> Rītu sāksim Kutaisi Zaļajā tirgū, pēc tam apmeklēsim Mocametas klosteri virs upes ielejas. Pēcpusdienā viesosimies Sopromadzes vīna darītavā, uzklausīsim saimnieku stāstus un nogaršosim viņu darinātos vīnus. Nakšņosim Kutaisi </p>
+            <p><strong>4. diena — Ureki, Šekvetili un Batumi.</strong> Dosimies uz jūras piekrasti. Pastaigāsim pa Ureki pludmali un apmeklēsim Šekvetili dendroloģisko parku. Vakarā ieradīsimies Batumi, kur arī nakšņosim </p>
+            <p><strong>5. diena — Mahunceti ūdenskritums un nakts kalnos.</strong> Dosimies Adžārijas kalnos, aiziesim līdz Mahunceti ūdenskritumam un apskatīsim karalienes Tamāras akmens tiltu. Nogaršosim Adžārijas ēdienus, bet vakaru un nakti pavadīsim Mahunceti apkārtnē </p>
+            <p><strong>6. diena — Rīts kalnos un Batumi vecpilsēta.</strong> Pēc brokastīm atgriezīsimies Batumi. Izstaigāsim vecpilsētas ieliņas, Eiropas un Pjacas laukumu, bet vakarā dosimies pa promenādi līdz skulptūrai «Ali un Nino». Nakšņosim Batumi </p>
+            <p><strong>7. diena — Atvadas no Gruzijas.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju vai pastaigāsim gar jūru. Pēc tam dosimies uz Batumi lidostu </p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem </p>
+        </div>
+    </div>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20pieteikties%207%20dienu%20maršrutam%20No%20Kutaisi%20līdz%20Batumi" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+<!-- 10 dienu maršruti -->
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Batumi, Kutaisi un Svanetija · 10 dienas</strong>
+            <button onclick="toggleDetails('det-batumi-kutaisi-svanetija-10')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Batumi lidostā. Desmit dienās izstaigāsim vecpilsētas un pazemes alu, nakšņosim starp svanu torņiem un ceļojumu noslēgsim pie Melnās jūras.</p>
+        <div id="det-batumi-kutaisi-svanetija-10" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Batumi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, izstaigāsim promenādi līdz skulptūrai «Ali un Nino». Nakšņosim Batumi.</p>
+            <p><strong>2. diena — Ureki un ceļš uz Kutaisi.</strong> Rītu sāksim Ureki pludmalē, kur pastaigāsim gar jūru un atpūtīsimies. Pēc tam dosimies uz Kutaisi. Ja ieradīsimies laikus, apskatīsim Bagrati katedrāli un izstaigāsim vecpilsētu. Nakšņosim Kutaisi.</p>
+            <p><strong>3. diena — Ala, Gorduli un Okaces kanjons.</strong> Apmeklēsim Prometeja alu vai Balto alu, pēc tam dosimies uz Gorduli saldumu ražotni. Dienu noslēgsim ar pastaigu Okaces kanjonā. Nakšņosim Kutaisi.</p>
+            <p><strong>4. diena — Ceļā uz Svanetiju.</strong> Dosimies caur Zugdidi uz Mestiju. Pa ceļam piestāsim pie Enguri dambja un atvēlēsim laiku pusdienām un atpūtai. Nakšņosim Mestijā.</p>
+            <p><strong>5. diena — Mestija un ceļš uz Ušguli.</strong> Rītu veltīsim Mestijas apskatei un svanu torņiem. Pēc tam dosimies uz Ušguli, pa ceļam piestājot pie kalnu skatiem. Vakaru un nakti pavadīsim Ušguli.</p>
+            <p><strong>6. diena — Rīts Ušguli un atgriešanās Mestijā.</strong> Nesteidzīgi pabrokastosim un izstaigāsim ciemu ieliņas. Pēcpusdienā atgriezīsimies Mestijā, kur būs laiks atpūtai un kopīgām vakariņām. Nakšņosim Mestijā.</p>
+            <p><strong>7. diena — No Svanetijas uz Kutaisi.</strong> Pēc brokastīm dosimies lejup no kalniem. Dienu atvēlēsim pārbraucienam ar atpūtas un pusdienu pieturām. Vakaru un nakti pavadīsim Kutaisi.</p>
+            <p><strong>8. diena — Zaļais tirgus un ceļš uz Adžāriju.</strong> Rītu sāksim Kutaisi Zaļajā tirgū, pēc tam dosimies uz Mahunceti apkārtni. Iekārtosimies naktsmītnē un vakaru pavadīsim Adžārijas kalnos.</p>
+            <p><strong>9. diena — Mahunceti ūdenskritums, Tamāras tilts un Batumi.</strong> Aiziesim līdz Mahunceti ūdenskritumam, apskatīsim karalienes Tamāras akmens tiltu un nogaršosim Adžārijas ēdienus. Pēcpusdienā dosimies uz Batumi, kur izstaigāsim vecpilsētu un Eiropas laukumu. Nakšņosim Batumi.</p>
+            <p><strong>10. diena — Atvadas no Gruzijas.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju vai pastaigāsim gar jūru. Pēc tam dosimies uz Batumi lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem. Braucienu un nakšņošanu Ušguli pielāgosim arī ceļa apstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/9955574736764?text=Labdien!%20Vēlos%20pieteikties%2010%20dienu%20maršrutam%20Batumi,%20Kutaisi%20un%20Svanetija" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">No Batumi līdz Bahmaro un Tbilisi · 10 dienas</strong>
+            <button onclick="toggleDetails('det-batumi-bahmaro-tbilisi-10')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Batumi lidostā. Desmit dienās baudīsim jūras piekrasti, nakšņosim Bahmaro un Adžārijas kalnos, iepazīsim Kutaisi apkārtni un izstaigāsim Tbilisi vecpilsētu.</p>
+        <div id="det-batumi-bahmaro-tbilisi-10" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Batumi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, izstaigāsim promenādi līdz skulptūrai «Ali un Nino». Nakšņosim Batumi.</p>
+            <p><strong>2. diena — Ureki un ceļš uz Bahmaro.</strong> Rītu sāksim ar pastaigu Ureki pludmalē. Pēc tam dosimies cauri Gurijai uz Bahmaro, kur iekārtosimies naktsmītnē un baudīsim vakaru kalnos. Nakšņosim Bahmaro.</p>
+            <p><strong>3. diena — Rīts Bahmaro un Kutaisi.</strong> Pēc brokastīm iziesim pastaigā pa kalnu takām, tad dosimies uz Kutaisi. Ja ieradīsimies laikus, apskatīsim Bagrati katedrāli un izstaigāsim vecpilsētu. Nakšņosim Kutaisi.</p>
+            <p><strong>4. diena — Ala, Gorduli un Okaces kanjons.</strong> Apmeklēsim Prometeja alu vai Balto alu, pēc tam dosimies uz Gorduli saldumu ražotni. Dienu noslēgsim ar pastaigu Okaces kanjonā. Nakšņosim Kutaisi.</p>
+            <p><strong>5. diena — Ceļš uz Mchetu un senie dievnami.</strong> Pēc brokastīm dosimies uz Mchetu. Apmeklēsim Svetichoveli katedrāli un Džvari klosteri, izstaigāsim pilsētiņas ieliņas. Vakariņosim un nakšņosim Mchetā.</p>
+            <p><strong>6. diena — Gruzijas hronika un Tbilisi vecpilsēta.</strong> Dosimies uz Tbilisi, kur apmeklēsim monumentu «Gruzijas hronika». Pēc tam izstaigāsim vecpilsētu, sēra pirts kvartālu un pāriesim pāri Miera tiltam. Nakšņosim Tbilisi.</p>
+            <p><strong>7. diena — Atgriešanās Kutaisi un Mocameta.</strong> Pēc brokastīm dosimies uz Kutaisi. Ja pārbrauciena laiks ļaus, apmeklēsim Mocametas klosteri virs upes ielejas. Vakaru un nakti pavadīsim Kutaisi.</p>
+            <p><strong>8. diena — Zaļais tirgus un ceļš uz Adžārijas kalniem.</strong> Rītu sāksim Kutaisi Zaļajā tirgū, pēc tam dosimies uz Mahunceti apkārtni. Pa ceļam piestāsim pusdienām un atpūtai. Vakaru un nakti pavadīsim kalnos.</p>
+            <p><strong>9. diena — Mahunceti ūdenskritums, Tamāras tilts un Batumi.</strong> Aiziesim līdz Mahunceti ūdenskritumam, apskatīsim karalienes Tamāras akmens tiltu un nogaršosim Adžārijas ēdienus. Pēcpusdienā atgriezīsimies Batumi, kur izstaigāsim vecpilsētu un Eiropas laukumu. Nakšņosim Batumi.</p>
+            <p><strong>10. diena — Atvadas no Gruzijas.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju vai pastaigāsim gar jūru. Pēc tam dosimies uz Batumi lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/9955574736764?text=Labdien!%20Vēlos%20pieteikties%2010%20dienu%20maršrutam%20No%20Batumi%20līdz%20Bahmaro%20un%20Tbilisi" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">No Kutaisi līdz Tbilisi un Melnajai jūrai · 10 dienas</strong>
+            <button onclick="toggleDetails('det-kutaisi-tbilisi-jura-10')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Kutaisi lidostā. Desmit dienās iepazīsim vecpilsētas, alas un kanjonu, viesosimies pie Kahetijas vīndariem un baudīsim jūru un Adžārijas kalnus.</p>
+        <div id="det-kutaisi-tbilisi-jura-10" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Kutaisi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, izstaigāsim vecpilsētu, pāriesim pāri Baltajam tiltam un apskatīsim Bagrati katedrāli. Nakšņosim Kutaisi.</p>
+            <p><strong>2. diena — Ala, Gorduli un Okaces kanjons.</strong> Apmeklēsim Prometeja alu vai Balto alu, pēc tam dosimies uz Gorduli saldumu ražotni. Dienu noslēgsim ar pastaigu Okaces kanjonā. Nakšņosim Kutaisi.</p>
+            <p><strong>3. diena — Mocameta un ceļš uz Mchetu.</strong> Rītu sāksim Mocametas klosterī, pēc tam dosimies uz Mchetu. Ja ieradīsimies laikus, izstaigāsim pilsētiņas ieliņas. Vakariņosim un nakšņosim Mchetā.</p>
+            <p><strong>4. diena — Mchetas dievnami un Tbilisi.</strong> Apmeklēsim Svetichoveli katedrāli un Džvari klosteri. Tālāk dosimies uz Tbilisi, apskatīsim monumentu «Gruzijas hronika», izstaigāsim vecpilsētu un sēra pirts kvartālu, kā arī pāriesim pāri Miera tiltam. Nakšņosim Tbilisi.</p>
+            <p><strong>5. diena — Bodbe, Signagi un Kahetijas vīni.</strong> Dosimies uz Bodbes klosteri, izstaigāsim Signagi un baudīsim skatus uz Alazani ieleju. Pēc iepriekšējas vienošanās viesosimies pie vietējiem vīndariem. Nakšņosim Signagi.</p>
+            <p><strong>6. diena — Atgriešanās Kutaisi.</strong> Pēc brokastīm dosimies uz Kutaisi. Dienu atvēlēsim garākam pārbraucienam ar pusdienu un atpūtas pieturām. Vakaru un nakti pavadīsim Kutaisi.</p>
+            <p><strong>7. diena — Ureki un Batumi.</strong> Dosimies uz piekrasti un atpūtīsimies Ureki pludmalē. Pēc tam turpināsim ceļu uz Batumi, kur izstaigāsim vecpilsētu un promenādi līdz skulptūrai «Ali un Nino». Nakšņosim Batumi.</p>
+            <p><strong>8. diena — Mahunceti ūdenskritums un nakts kalnos.</strong> Dosimies Adžārijas kalnos, aiziesim līdz Mahunceti ūdenskritumam un apskatīsim karalienes Tamāras akmens tiltu. Nogaršosim Adžārijas ēdienus, bet vakaru un nakti pavadīsim Mahunceti apkārtnē.</p>
+            <p><strong>9. diena — No Adžārijas kalniem uz Kutaisi.</strong> Pēc brokastīm dosimies uz Kutaisi, pa ceļam piestājot pusdienām un atpūtai. Pēdējo vakaru un nakti pavadīsim Kutaisi.</p>
+            <p><strong>10. diena — Zaļais tirgus un mājupceļš.</strong> Ja lidojuma laiks ļaus, iegriezīsimies Kutaisi Zaļajā tirgū pēc garšvielām un gruzīnu saldumiem. Pēc tam dosimies uz Kutaisi lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/9955574736764?text=Labdien!%20Vēlos%20pieteikties%2010%20dienu%20maršrutam%20No%20Kutaisi%20līdz%20Tbilisi%20un%20Melnajai%20jūrai" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">No Tbilisi līdz Melnajai jūrai · 10 dienas</strong>
+            <button onclick="toggleDetails('det-tbilisi-jura-10')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Tbilisi lidostā. Desmit dienās iepazīsim galvaspilsētu, Kahetijas vīna tradīcijas un Rietumgruzijas dabas takas, bet ceļojuma otrajā pusē baudīsim jūru un Adžārijas kalnus.</p>
+        <div id="det-tbilisi-jura-10" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Tbilisi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, pirmo vakaru pavadīsim pastaigā pa vecpilsētu. Nakšņosim Tbilisi.</p>
+            <p><strong>2. diena — Gruzijas hronika, vecpilsēta un vakars Mchetā.</strong> Apmeklēsim monumentu «Gruzijas hronika», izstaigāsim vecpilsētas ieliņas un sēra pirts kvartālu. Pāriesim pāri Miera tiltam, bet vakarā dosimies uz Mchetu, kur vakariņosim un nakšņosim.</p>
+            <p><strong>3. diena — Bodbe, Signagi un Kahetijas vīni.</strong> Pēc brokastīm Mchetā dosimies uz Kahetiju. Apmeklēsim Bodbes klosteri, izstaigāsim Signagi un baudīsim skatus uz Alazani ieleju. Pēc iepriekšējas vienošanās viesosimies pie vietējiem vīndariem. Nakšņosim Signagi vai Mchetā.</p>
+            <p><strong>4. diena — Ceļš uz Kutaisi un pirmā iepazīšanās ar pilsētu.</strong> Pēc agrām brokastīm dosimies uz Kutaisi. Ja ieradīsimies laikus, apskatīsim Bagrati katedrāli, izstaigāsim vecpilsētas ieliņas un pāriesim pāri Baltajam tiltam. Nakšņosim Kutaisi.</p>
+            <p><strong>5. diena — Ala, Gorduli un Okaces kanjons.</strong> Rītu sāksim ar Prometeja alas vai Baltās alas apmeklējumu. Tālāk dosimies uz Gordi ciemu un apmeklēsim Gorduli saldumu ražotni. Dienu noslēgsim ar pastaigu Okaces kanjonā. Nakšņosim Kutaisi.</p>
+            <p><strong>6. diena — Zaļais tirgus, Mocameta un Sopromadzes vīni.</strong> Rītu sāksim Kutaisi Zaļajā tirgū, pēc tam apmeklēsim Mocametas klosteri virs upes ielejas. Pēcpusdienā viesosimies Sopromadzes vīna darītavā, uzklausīsim saimnieku stāstus un nogaršosim viņu darinātos vīnus vai Deviņu krustu kalns. Nakšņosim Kutaisi.</p>
+            <p><strong>7. diena — Ureki un ceļš uz Batumi.</strong> Dosimies uz piekrasti un piestāsim Ureki pludmalē. Pēcpusdienā turpināsim ceļu uz Batumi, kur izstaigāsim promenādi līdz skulptūrai «Ali un Nino». Nakšņosim Batumi.</p>
+            <p><strong>8. diena — Mahunceti ūdenskritums un nakts kalnos.</strong> Dosimies Adžārijas kalnos, aiziesim līdz Mahunceti ūdenskritumam un apskatīsim karalienes Tamāras akmens tiltu. Nogaršosim Adžārijas ēdienus, bet vakaru un nakti pavadīsim Mahunceti apkārtnē.</p>
+            <p><strong>9. diena — Atgriešanās Tbilisi.</strong> Pēc brokastīm dosimies uz galvaspilsētu. Dienu atvēlēsim garākam pārbraucienam ar pusdienu un atpūtas pieturām. Pēdējo nakti pavadīsim Tbilisi.</p>
+            <p><strong>10. diena — Atvadas no Gruzijas.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju vai iegādāsimies gardumus līdzi mājās. Pēc tam dosimies uz Tbilisi lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/9955574736764?text=Labdien!%20Vēlos%20pieteikties%2010%20dienu%20maršrutam%20No%20Tbilisi%20līdz%20Melnajai%20jūrai" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+<!-- 12 dienu maršruti -->
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">No Tbilisi līdz Kazbegi un Svanetijai · 12 dienas</strong>
+            <button onclick="toggleDetails('det-tbilisi-kazbegi-svanetija-12')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Tbilisi lidostā. Četras naktis pavadīsim Svanetijā, tostarp vienu — Ušguli. Divpadsmit dienās iepazīsim vecpilsētas, dosimies uz Kazbegi un atvēlēsim vairāk laika Svanetijas kalniem, ciemiem un senajiem torņiem </p>
+        <div id="det-tbilisi-kazbegi-svanetija-12" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Tbilisi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, iziesim vakara pastaigā. Nakšņosim Tbilisi </p>
+            <p><strong>2. diena — Gruzijas hronika, vecpilsēta un vakars Mchetā.</strong> Apmeklēsim monumentu «Gruzijas hronika», izstaigāsim vecpilsētu un sēra pirts kvartālu, kā arī pāriesim pāri Miera tiltam. Vakarā dosimies uz Mchetu, kur nakšņosim </p>
+            <p><strong>3. diena — Mcheta, Ananuri un Gudauri.</strong> Pēc brokastīm apmeklēsim Svetichoveli katedrāli un Džvari klosteri. Tālāk dosimies kalnu virzienā, piestāsim pie Žinvali ūdenskrātuves un apskatīsim Ananuri cietokšņa kompleksu. Nakšņosim Gudauri </p>
+            <p><strong>4. diena — Kazbegi un Gergeti baznīca.</strong> Dosimies uz Stepancmindu un, ja ceļa apstākļi ļaus, apmeklēsim Gergeti Trīsvienības baznīcu. Atstāsim laiku kalnu skatiem, pastaigai un nesteidzīgām pusdienām. Nakšņosim Stepancmindā </p>
+            <p><strong>5. diena — No Kazbegi uz Kutaisi.</strong> Pēc brokastīm dosimies uz Kutaisi. Dienu atvēlēsim garākam pārbraucienam ar pusdienu un atpūtas pieturām. Ja ieradīsimies laikus, iziesim vakara pastaigā pa vecpilsētu. Nakšņosim Kutaisi </p>
+            <p><strong>6. diena — Ala, Gorduli un Okaces kanjons.</strong> Apmeklēsim Prometeja alu vai Balto alu, pēc tam dosimies uz Gorduli saldumu ražotni. Dienu noslēgsim ar pastaigu Okaces kanjonā. Nakšņosim Kutaisi </p>
+            <p><strong>7. diena — Ceļā uz Svanetiju.</strong> Dosimies caur Zugdidi uz Mestiju. Pa ceļam piestāsim pie Enguri dambja un atvēlēsim laiku pusdienām un atpūtai. Vakaru un nakti pavadīsim Mestijā </p>
+            <p><strong>8. diena — Mestija un Hatsvali kalnu skati.</strong> Izstaigāsim Mestiju un apskatīsim svanu torņus. Ja pacēlājs darbosies un laikapstākļi ļaus, dosimies uz Hatsvali baudīt kalnu panorāmu. Nakšņosim Mestijā </p>
+            <p><strong>9. diena — Ceļš uz Ušguli un vakars kalnu ciemā.</strong> Pēc brokastīm dosimies uz Ušguli, pa ceļam piestājot pie kalnu skatiem. Izstaigāsim ciemu ieliņas starp svanu torņiem un vakaru pavadīsim pie kopīga vakariņu galda. Nakšņosim Ušguli </p>
+            <p><strong>10. diena — Nesteidzīgs rīts Ušguli.</strong> Pēc brokastīm vēl dosimies pastaigā pa ciemiem un baudīsim kalnu ainavas. Pēcpusdienā atgriezīsimies Mestijā, kur pavadīsim pēdējo nakti Svanetijā </p>
+            <p><strong>11. diena — Atgriešanās Tbilisi.</strong> Pēc agrām brokastīm dosimies uz galvaspilsētu. Šī būs gara pārbrauciena diena ar pusdienu un atpūtas pieturām. Nakšņosim Tbilisi </p>
+            <p><strong>12. diena — Atvadas no Gruzijas.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju vai iegādāsimies gardumus līdzi mājās. Pēc tam dosimies uz Tbilisi lidostu </p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem. Braucienu un nakšņošanu Ušguli pielāgosim arī ceļa apstākļiem </p>
+        </div>
+    </div>
+    <a href="https://wa.me/9955574736764?text=Labdien!%20Vēlos%20pieteikties%2012%20dienu%20maršrutam%20No%20Tbilisi%20līdz%20Kazbegi%20un%20Svanetijai" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">No Tbilisi līdz Kazbegi un Melnajai jūrai · 12 dienas</strong>
+            <button onclick="toggleDetails('det-tbilisi-kazbegi-jura-12')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Tbilisi lidostā. Divpadsmit dienās iepazīsim vecpilsētas un vīna tradīcijas, nakšņosim Kaukāza kalnos, izstaigāsim alu un kanjonu un baudīsim Melnās jūras piekrasti </p>
+        <div id="det-tbilisi-kazbegi-jura-12" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās Tbilisi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni. Ja ieradīsimies laikus, iziesim vakara pastaigā. Nakšņosim Tbilisi </p>
+            <p><strong>2. diena — Gruzijas hronika un Tbilisi vecpilsēta.</strong> Apmeklēsim monumentu «Gruzijas hronika», izstaigāsim vecpilsētu un sēra pirts kvartālu, kā arī pāriesim pāri Miera tiltam. Vakarā dosimies uz Mchetu, kur arī nakšņosim </p>
+            <p><strong>3. diena — Mchetas dievnami un ceļš uz Signagi.</strong> Pēc brokastīm apmeklēsim Svetichoveli katedrāli un Džvari klosteri. Pēc tam dosimies uz Signagi, kur izstaigāsim pilsētiņas ieliņas un baudīsim skatus uz Alazani ieleju. Vakaru un nakti pavadīsim Signagi </p>
+            <p><strong>4. diena — Bodbe, Telavi un ceļš uz kalniem.</strong> Rītu sāksim Bodbes klosterī, pēc tam no Signagi dosimies caur Telavi, kur piestāsim pastaigai un pusdienām. Tālāk turpināsim ceļu Ananuri un Gudauri virzienā. Nakšņosim pa ceļam izvēlētā naktsmītnē, ņemot vērā dienas gaitu </p>
+            <p><strong>5. diena — Ananuri, Gudauri un Kazbegi.</strong> Piestāsim pie Žinvali ūdenskrātuves un apskatīsim Ananuri cietokšņa kompleksu. Pēc tam dosimies caur Gudauri uz Kazbegi, pa ceļam apstājoties pie kalnu skatiem. Nakšņosim Stepancmindā </p>
+            <p><strong>6. diena — Gergeti baznīca un ceļš uz Kutaisi.</strong> Ja ceļa apstākļi ļaus, apmeklēsim Gergeti Trīsvienības baznīcu. Pēc tam dosimies Kutaisi virzienā, pa ceļam piestājot pusdienām un atpūtai. Atkarībā no dienas gaitas un jūsu vēlmēm nakšņosim Mchetā vai turpināsim ceļu un nakšņosim Kutaisi </p>
+            <p><strong>7. diena — Iepazīstam Kutaisi.</strong> Ja būsim nakšņojuši Mchetā, pēc brokastīm turpināsim ceļu uz Kutaisi. Atlikušo dienu veltīsim pilsētas apskatei — apmeklēsim Bagrati katedrāli, izstaigāsim vecpilsētu un pāriesim pāri Baltajam tiltam. Nakšņosim Kutaisi </p>
+            <p><strong>8. diena — Ala, Gorduli un Okaces kanjons.</strong> Apmeklēsim Prometeja alu vai Balto alu, pēc tam dosimies uz Gorduli saldumu ražotni. Dienu noslēgsim ar pastaigu Okaces kanjonā. Nakšņosim Kutaisi </p>
+            <p><strong>9. diena — Zaļais tirgus, Mocameta un Batumi.</strong> Rītu sāksim Kutaisi Zaļajā tirgū un apmeklēsim Mocametas klosteri. Pēc tam dosimies uz Batumi. Vakarā, ja atliek laiks, izstaigāsim promenādi līdz skulptūrai «Ali un Nino». Nakšņosim Batumi </p>
+            <p><strong>10. diena — Mahunceti ūdenskritums un nakts kalnos.</strong> Dosimies Adžārijas kalnos, aiziesim līdz Mahunceti ūdenskritumam un apskatīsim karalienes Tamāras akmens tiltu. Nogaršosim Adžārijas ēdienus, bet vakaru un nakti pavadīsim Mahunceti apkārtnē </p>
+            <p><strong>11. diena — Atgriešanās Tbilisi.</strong> Pēc brokastīm dosimies uz galvaspilsētu. Dienu atvēlēsim garākam pārbraucienam ar pusdienu un atpūtas pieturām. Pēdējo nakti pavadīsim Tbilisi </p>
+            <p><strong>12. diena — Atvadas no Gruzijas.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju vai iegādāsimies gardumus līdzi mājās. Pēc tam dosimies uz Tbilisi lidostu </p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Ja kādā vietā gribēsies uzkavēties ilgāk vai ceļā radīsies vēlme apskatīt ko citu, kopā pielāgosim maršrutu jūsu vēlmēm un laikapstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/9955574736764?text=Labdien!%20Vēlos%20pieteikties%2012%20dienu%20maršrutam%20No%20Tbilisi%20līdz%20Kazbegi%20un%20Melnajai%20jūrai" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+<!-- 3 dienu elastīgie maršruti (ar izvēles variantiem 2. dienai) -->
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Trīs dienas Gruzijā · Izvēlies savu piedzīvojumu · 3 dienas</strong>
+            <button onclick="toggleDetails('det-tbilisi-izveles-3')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Tbilisi lidostā . Tbilisi vecpilsēta un viens no četriem dienas izbraucieniem pēc jūsu vēlmēm .</p>
+        <div id="det-tbilisi-izveles-3" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās un Tbilisi vecpilsēta.</strong> Sagaidīšu jūs lidostā . Ja ieradīsimies laikus, izstaigāsim vecpilsētu, sēra pirts kvartālu un pāriesim pāri Miera tiltam . Nakšņosim Tbilisi .</p>
+            <p><strong>2. diena — Izbrauciens pēc jūsu vēlmēm.</strong> Kopā izvēlēsimies vienu no četriem maršrutiem :</p>
+            <ul style="margin: 8px 0 12px 20px; color: #334155;">
+                <li style="margin-bottom: 6px;"><strong>Mcheta un Gruzijas hronika:</strong> Apmeklēsim monumentu «Gruzijas hronika», Džvari klosteri un Svetichoveli katedrāli . Izstaigāsim Mchetas ieliņas un baudīsim nesteidzīgas pusdienas .</li>
+                <li style="margin-bottom: 6px;"><strong>Mcheta un Ananuri:</strong> Apmeklēsim Svetichoveli katedrāli, pēc tam dosimies pie Žinvali ūdenskrātuves un apskatīsim Ananuri cietokšņa kompleksu .</li>
+                <li style="margin-bottom: 6px;"><strong>Bodbe un Signagi:</strong> Dosimies uz Kahetiju, apmeklēsim Bodbes klosteri un izstaigāsim Signagi . Pēc iepriekšējas vienošanās varēsim viesoties arī pie vietējiem vīndariem .</li>
+                <li><strong>Ananuri, Gudauri un Kazbegi:</strong> Agri no rīta dosimies kalnos  . Pa ceļam apskatīsim Ananuri un piestāsim Gudauri apkārtnē  . Ja ceļa un laikapstākļi ļaus, turpināsim līdz Kazbegi un Gergeti Trīsvienības baznīcai  . Vēlu vakarā atgriezīsimies Tbilisi  .</li>
+            </ul>
+            <p><strong>3. diena — Atvadas no Gruzijas.</strong> Ja lidojuma laiks ļaus, vēl iedzersim kafiju vai pastaigāsim pa pilsētu  . Pēc tam dosimies uz Tbilisi lidostu  .</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Pastāstiet, kas jūs vairāk vilina — kalni, senpilsētas vai vīna stāsti  . Kopā izvēlēsimies maršrutu, pielāgojot to jūsu vēlmēm, lidojumu laikiem un laikapstākļiem  .</p>
+        </div>
+    </div>
+    <a href="https://wa.me/9955574736764?text=Labdien!%20Vēlos%20pieteikties%203%20dienu%20maršrutam%20Trīs%20dienas%20Gruzijā%20(Tbilisi)" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Trīs dienas Gruzijā · Atklāj Kutaisi un apkārtni · 3 dienas</strong>
+            <button onclick="toggleDetails('det-kutaisi-izveles-3')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Kutaisi lidostā  . Kutaisi vecpilsēta un viens no sešiem dienas maršrutiem (alas, kanjoni, Čiatura, Rača vai vīna darītavas) </p>
+        <div id="det-kutaisi-izveles-3" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās un iepazīšanās ar Kutaisi.</strong> Sagaidīšu jūs lidostā  . Ja ieradīsimies laikus, izstaigāsim vecpilsētu, pāriesim pāri Baltajam tiltam un apskatīsim Bagrati katedrāli  . Nakšņosim Kutaisi  .</p>
+            <p><strong>2. diena — Izbrauciens pēc jūsu vēlmēm.</strong> Kopā izvēlēsimies vienu no piedāvātajiem maršrutiem  :</p>
+            <ul style="margin: 8px 0 12px 20px; color: #334155;">
+                <li style="margin-bottom: 6px;"><strong>Ala, saldumi un kanjons:</strong> Apmeklēsim Prometeja alu vai Balto alu, dosimies uz Gorduli saldumu ražotni un izstaigāsim Okaces kanjona taku  .</li>
+                <li style="margin-bottom: 6px;"><strong>Čiatura un Kackhi:</strong> Iepazīsim Čiaturu un tās kalnrūpniecības vēsturi, izbrauksim ar vagoniņiem un apmeklēsim Kackhi baznīcu  .</li>
+                <li style="margin-bottom: 6px;"><strong>Mocameta un Deviņu krustu kalns:</strong> Apmeklēsim Mocametas klosteri, pēc tam dosimies uz Deviņu krustu kalnu un kāpsim līdz virsotnei  Šis variants piemērots tiem, kuri vēlas aktīvāku dienu </li>
+                <li style="margin-bottom: 6px;"><strong>Nokalakevi, Baldas kanjons un ūdenskritums:</strong> Dosimies pie Nokalakevi sēra ūdens avotiem, apskatīsim Baldas kanjonu un pastaigāsim līdz Kadkhu ūdenskritumam </li>
+                <li style="margin-bottom: 6px;"><strong>Račas kalni un Šaori ezers:</strong> Dosimies uz Raču, piestāsim pie Šaori ezera, apmeklēsim Nikortsmindas katedrāli un iegriezīsimies Ambrolauri </li>
+                <li><strong>Mocameta un Sopromadzes vīni:</strong> Apmeklēsim Mocametas klosteri un pēc iepriekšējas vienošanās viesosimies Sopromadzes vīna darītavā  Uzklausīsim saimnieku stāstus un nogaršosim viņu darinātos vīnus </li>
+            </ul>
+            <p>Pēc izvēlētā izbrauciena atgriezīsimies Kutaisi, kur nakšņosim .</p>
+            <p><strong>3. diena — Zaļais tirgus un mājupceļš.</strong> Ja lidojuma laiks ļaus, iegriezīsimies Kutaisi Zaļajā tirgū pēc garšvielām un gruzīnu saldumiem . Pēc tam dosimies uz lidostu .</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Pastāstiet, kas jūs vairāk vilina — kalni, alas, ūdenskritumi vai vīna stāsti . Kopā izvēlēsimies maršrutu, pielāgojot to jūsu vēlmēm, lidojumu laikiem un laikapstākļiem .</p>
+        </div>
+    </div>
+    <a href="https://wa.me/9955574736764?text=Labdien!%20Vēlos%20pieteikties%203%20dienu%20maršrutam%20Atklāj%20Kutaisi%20un%20apkārtni" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Trīs dienas Gruzijā · Atklāj Batumi un apkārtni · 3 dienas</strong>
+            <button onclick="toggleDetails('det-batumi-izveles-3')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Sākums un noslēgums Batumi lidostā . Jūras promenāde un viens no septiņiem dienas variantiem Adžārijā vai Bahmaro.</p>
+        <div id="det-batumi-izveles-3" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <p><strong>1. diena — Ierašanās un iepazīšanās ar Batumi.</strong> Sagaidīšu jūs lidostā un dosimies uz naktsmītni . Ja ieradīsimies laikus, izstaigāsim vecpilsētu, Eiropas laukumu un promenādi līdz skulptūrai «Ali un Nino». Nakšņosim Batumi.</p>
+            <p><strong>2. diena — Izbrauciens pēc jūsu vēlmēm.</strong> Kopā izvēlēsimies vienu no piedāvātajiem maršrutiem:</p>
+            <ul style="margin: 8px 0 12px 20px; color: #334155;">
+                <li style="margin-bottom: 6px;"><strong>Mahunceti ūdenskritums un Tamāras tilts:</strong> Dosimies Adžārijas kalnos, aiziesim līdz Mahunceti ūdenskritumam un apskatīsim karalienes Tamāras akmens tiltu. Nogaršosim Adžārijas ēdienus un baudīsim kalnu ainavas.</li>
+                <li style="margin-bottom: 6px;"><strong>Ureki un Šekvetili:</strong> Pastaigāsim pa Ureki pludmali un atpūtīsimies pie jūras. Pēc tam apmeklēsim Šekvetili dendroloģisko parku.</li>
+                <li style="margin-bottom: 6px;"><strong>Gonio un lidmašīnas virs piekrastes:</strong> Apmeklēsim Gonio cietoksni un atstāsim laiku pastaigai gar jūru. Ja lidojumu laiki sakritīs ar mūsu izbraucienu, pavērosim, kā lidmašīnas nolaižas Batumi lidostā.</li>
+                <li style="margin-bottom: 6px;"><strong>Kedas apkārtne un vietējie vīni:</strong> Dosimies iepazīt Adžārijas kalnu ciematus un pēc iepriekšējas vienošanās viesosimies pie vietējiem vīndariem. Baudīsim saimnieku stāstus, vīnus un kopīgas pusdienas.</li>
+                <li style="margin-bottom: 6px;"><strong>Bahmaro kalnu miers:</strong> Agri no rīta dosimies cauri Gurijai uz Bahmaro. Iziesim pastaigā, baudīsim kalnu ainavas un atpūtīsimies. Vakarā atgriezīsimies Batumi vai pēc jūsu vēlmēm nakšņosim Bahmaro, ja nākamās dienas lidojuma laiks ļaus nesteidzīgi nokļūt lidostā (sezonā, kad ceļš ir piemērots braucienam).</li>
+                <li style="margin-bottom: 6px;"><strong>Batumi savā tempā:</strong> Nesteidzīgi izstaigāsim vecpilsētu, Eiropas un Pjacas laukumu un promenādi. Būs laiks arī kafejnīcām un atpūtai pie jūras.</li>
+                <li><strong>Jūsu pašu izvēlēts maršruts:</strong> Pastāstiet, ko gribētos redzēt vai piedzīvot, un kopā izplānosim dienu atbilstoši jūsu interesēm un vēlamajam ceļošanas tempam.</li>
+            </ul>
+            <p>Pēc izbrauciena nakšņosim Batumi vai, iepriekš vienojoties, kalnos.</p>
+            <p><strong>3. diena — Atvadas no Gruzijas.</strong> Dienas plānu pielāgosim nakšņošanas vietai un lidojuma laikam. Pēc tam dosimies uz Batumi lidostu.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Katram ir sava sapņu Gruzija. Pastāstiet par savējo, un kopā izvēlēsimies vietas, kuras jums gribas iepazīt. Maršrutu pielāgosim arī lidojumu laikiem un laikapstākļiem.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/9955574736764?text=Labdien!%20Vēlos%20pieteikties%203%20dienu%20maršrutam%20Atklāj%20Batumi%20un%20apkārtni" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+<!-- 1 dienas maršruti -->
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Viena diena Gruzijā · Izvēlies savu maršrutu no Tbilisi · 1 diena</strong>
+            <button onclick="toggleDetails('det-tbilisi-1')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Visi izbraucieni sākas un beidzas Tbilisi. Vecpilsētas ieliņas, kalnu ceļi, senie dievnami vai vīna stāsti — izvēlieties, ko vēlaties piedzīvot, un dosimies ceļā kopā.</p>
+        <div id="det-tbilisi-1" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <ul style="margin: 0 0 12px 20px; color: #334155;">
+                <li style="margin-bottom: 6px;"><strong>Tbilisi savā tempā.</strong> Izstaigāsim vecpilsētu, sēra pirts kvartālu un pāriesim pāri Miera tiltam. Atstāsim laiku kafijai un gruzīnu ēdieniem.</li>
+                <li style="margin-bottom: 6px;"><strong>Gruzijas hronika un vecpilsēta.</strong> Apmeklēsim monumentu «Gruzijas hronika», pēc tam dosimies iepazīt vecpilsētas ieliņas un laukumus.</li>
+                <li style="margin-bottom: 6px;"><strong>Mchetas dievnami.</strong> Apmeklēsim Džvari klosteri, Svetichoveli katedrāli un Samtavro klosteri. Izstaigāsim pilsētiņu un nesteidzīgi papusdienosim.</li>
+                <li style="margin-bottom: 6px;"><strong>Gruzijas hronika un Mcheta.</strong> Apvienosim monumenta apskati ar Džvari klosteri un Svetichoveli katedrāli.</li>
+                <li style="margin-bottom: 6px;"><strong>Mcheta un Ananuri.</strong> Apmeklēsim Svetichoveli katedrāli, pēc tam dosimies pie Žinvali ūdenskrātuves un apskatīsim Ananuri cietokšņa kompleksu.</li>
+                <li style="margin-bottom: 6px;"><strong>Ananuri un Gudauri kalnu skati.</strong> Dosimies pa kalnu ceļu, piestāsim pie ūdenskrātuves, izstaigāsim Ananuri un turpināsim līdz Gudauri apkārtnei.</li>
+                <li style="margin-bottom: 6px;"><strong>Kazbegi un Gergeti baznīca.</strong> Agri no rīta dosimies caur Ananuri un Gudauri uz Stepancmindu. Ja ceļa apstākļi ļaus, apmeklēsim Gergeti Trīsvienības baznīcu. Šis būs garš izbrauciens ar vēlu atgriešanos.</li>
+                <li style="margin-bottom: 6px;"><strong>Bodbe un Signagi.</strong> Apmeklēsim Bodbes klosteri, izstaigāsim Signagi ieliņas un baudīsim skatus uz Alazani ieleju.</li>
+                <li style="margin-bottom: 6px;"><strong>Signagi un Kahetijas vīni.</strong> Apvienosim pilsētiņas apskati ar iepriekš saskaņotu ciemošanos vīna darītavā un degustāciju.</li>
+                <li style="margin-bottom: 6px;"><strong>Telavi un vīndaru stāsti.</strong> Dosimies uz Telavi, izstaigāsim pilsētas centru un pēc iepriekšējas vienošanās viesosimies pie vietējiem vīndariem.</li>
+                <li style="margin-bottom: 6px;"><strong>Mcheta un Upliscihe.</strong> Apmeklēsim Svetichoveli katedrāli, pēc tam izstaigāsim klintīs izcirstās Upliscihes ejas un telpas.</li>
+                <li style="margin-bottom: 6px;"><strong>Upliscihe un Gori.</strong> Iepazīsim seno alu pilsētu un dosimies pastaigā pa Gori centru, apskatot cietoksni no pakājes.</li>
+                <li style="margin-bottom: 6px;"><strong>Boržomi dabas un minerālūdens diena.</strong> Dosimies pastaigā pa Boržomi parku, nogaršosim minerālūdeni un atstāsim laiku atpūtai. Garākam ceļam paredzēsim agrāku izbraukšanu.</li>
+                <li><strong>Tbilisi un vietējās garšas.</strong> Apvienosim pilsētas pastaigu ar tirgus apmeklējumu un gruzīnu ēdienu nogaršošanu.</li>
+            </ul>
+            <p><strong>Diena pēc jūsu vēlmēm.</strong> Pastāstiet, kas jūs vairāk vilina — kalni, vēsture, vīni vai nesteidzīga pilsētas iepazīšana. Kopā izvēlēsimies pieturas un tempu, kas piemērots jūsu kompānijai.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Visi izbraucieni sākas un beidzas Tbilisi. Ja vēlaties doties ceļā tieši no lidostas, maršrutu pielāgosim ielidošanas laikam. Apmeklējumus saskaņosim ar laikapstākļiem, darba laikiem un jūsu vēlmēm.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/9955574736764?text=Labdien!%20Vēlos%20pieteikties%201%20dienas%20izbraucienam%20no%20Tbilisi" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Viena diena Gruzijā · Izvēlies savu maršrutu no Kutaisi · 1 diena</strong>
+            <button onclick="toggleDetails('det-kutaisi-1')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Visi izbraucieni sākas un beidzas Kutaisi . Kalni, alas, ūdenskritumi vai ciemošanās pie vīndariem — pastāstiet, ko vēlaties piedzīvot, un kopā izvēlēsimies dienas maršrutu .</p>
+        <div id="det-kutaisi-1" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <ul style="margin: 0 0 12px 20px; color: #334155;">
+                <li style="margin-bottom: 6px;"><strong>Kutaisi savā tempā.</strong> Izstaigāsim vecpilsētu, pāriesim pāri Baltajam tiltam, iegriezīsimies Zaļajā tirgū un apskatīsim Bagrati katedrāli .</li>
+                <li style="margin-bottom: 6px;"><strong>Mocameta un pazemes ala.</strong> Apmeklēsim Mocametas klosteri virs upes ielejas, pēc tam dosimies uz Prometeja alu vai Balto alu .</li>
+                <li style="margin-bottom: 6px;"><strong>Ala un Tskaltubo.</strong> Iepazīsim pazemes pasauli un izstaigāsim Tskaltubo kūrortparku, uzklausot pilsētas stāstus .</li>
+                <li style="margin-bottom: 6px;"><strong>Ala, Gorduli un Okaces kanjons.</strong> Apmeklēsim vienu no alām, Gorduli saldumu ražotni un izstaigāsim Okaces kanjona taku .</li>
+                <li style="margin-bottom: 6px;"><strong>Gorduli un Okaces kanjons.</strong> Iepazīsim gruzīnu saldumus un atvēlēsim vairāk laika pastaigai pie kanjona .</li>
+                <li style="margin-bottom: 6px;"><strong>Čiatura un Kackhi.</strong> Izstaigāsim Čiaturu, izbrauksim ar vagoniņiem un apmeklēsim Kackhi baznīcu .</li>
+                <li style="margin-bottom: 6px;"><strong>Mocameta un Deviņu krustu kalns.</strong> Pēc klostera apmeklējuma dosimies kalnos un kāpsim līdz Deviņu krustu virsotnei .</li>
+                <li style="margin-bottom: 6px;"><strong>Račas ezeri un dievnami.</strong> Piestāsim pie Šaori ezera, apmeklēsim Nikortsmindas katedrāli un iegriezīsimies Ambrolauri .</li>
+                <li style="margin-bottom: 6px;"><strong>Nokalakevi, Baldas kanjons un ūdenskritums.</strong> Dosimies pie sēra ūdens avotiem, apskatīsim Baldas kanjonu un pastaigāsim līdz Kadkhu ūdenskritumam .</li>
+                <li style="margin-bottom: 6px;"><strong>Zaļais tirgus un Sopromadzes vīni.</strong> Rītu sāksim ar tirgus garšām un smaržām, pēc tam viesosimies Sopromadzes vīna darītavā .</li>
+                <li style="margin-bottom: 6px;"><strong>Mocameta un ciemošanās pie vīndariem.</strong> Apvienosim klostera apskati ar saimnieku stāstiem un vietējo vīnu degustāciju .</li>
+                <li><strong>Ureki un Šekvetili.</strong> Dosimies uz piekrasti, pastaigāsim pa Ureki pludmali un apmeklēsim Šekvetili dendroloģisko parku .</li>
+            </ul>
+            <p><strong>Diena pēc jūsu vēlmēm.</strong> Varam apvienot jūsu izvēlētās vietas, atvēlēt vairāk laika pastaigām vai mierīgai atpūtai . Garākajiem izbraucieniem paredzēsim agrāku sākumu .</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Visi izbraucieni sākas un beidzas Kutaisi . Ja vēlaties doties ceļā tieši no lidostas, maršrutu pielāgosim ielidošanas laikam . Vietu apmeklējumus saskaņosim ar laikapstākļiem, darba laikiem un jūsu vēlmēm .</p>
+        </div>
+    </div>
+    <a href="https://wa.me/9955574736764?text=Labdien!%20Vēlos%20pieteikties%201%20dienas%20izbraucienam%20no%20Kutaisi" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+
+<div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 15px; padding: 25px;">
+    <div class="tour-info" style="width: 100%;">
+        <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <strong style="font-size: 1.3rem; color: #0b192c;">Viena diena Gruzijā · Izvēlies savu maršrutu no Batumi · 1 diena</strong>
+            <button onclick="toggleDetails('det-batumi-1')" class="read-more-btn">Lasīt vairāk ▼</button>
+        </div>
+        <p style="color: #475569; margin-top: 10px; line-height: 1.6;">Visi izbraucieni sākas un beidzas Batumi  Jūra, kalni, ūdenskritumi vai ciemošanās pie vietējiem saimniekiem — kopā atradīsim dienas plānu, kas iepriecinās tieši jūs .</p>
+        <div id="det-batumi-1" style="display: none; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 15px; color: #334155; line-height: 1.6;">
+            <ul style="margin: 0 0 12px 20px; color: #334155;">
+                <li style="margin-bottom: 6px;"><strong>Batumi savā tempā.</strong> Izstaigāsim vecpilsētu, Eiropas un Pjacas laukumu, tad dosimies pa promenādi līdz skulptūrai «Ali un Nino» </li>
+                <li style="margin-bottom: 6px;"><strong>Mahunceti ūdenskritums un Tamāras tilts.</strong> Dosimies Adžārijas kalnos, apskatīsim ūdenskritumu un seno akmens tiltu, pēc tam baudīsim vietējos ēdienus </li>
+                <li style="margin-bottom: 6px;"><strong>Mahunceti un Kedas apkārtne.</strong> Apvienosim ūdenskrituma un Tamāras tilta apskati ar izbraucienu pa Kedas apkārtnes ciemiem </li>
+                <li style="margin-bottom: 6px;"><strong>Adžārijas kalni un vietējie vīni.</strong> Pēc iepriekšējas vienošanās viesosimies pie vīndariem, uzklausīsim saimnieku stāstus un nogaršosim viņu darinātos vīnus </li>
+                <li style="margin-bottom: 6px;"><strong>Ūdenskritums un ciemošanās pie saimniekiem.</strong> Izvēlēsimies pastaigu pie ūdenskrituma un pēc iepriekšējas vienošanās baudīsim pusdienas vietējā saimniecībā </li>
+                <li style="margin-bottom: 6px;"><strong>Ureki un Šekvetili.</strong> Atpūtīsimies Ureki pludmalē un izstaigāsim Šekvetili dendroloģisko parku </li>
+                <li style="margin-bottom: 6px;"><strong>Šekvetili parki.</strong> Apmeklēsim dendroloģisko parku un Miniatūru parku, kur Gruzijas ievērojamās celtnes var apskatīt mazākā mērogā </li>
+                <li style="margin-bottom: 6px;"><strong>Gonio un piekrastes atpūta.</strong> Apskatīsim Gonio cietoksni un atstāsim laiku pastaigai un atpūtai pie jūras </li>
+                <li style="margin-bottom: 6px;"><strong>Gonio un lidmašīnu vērošana.</strong> Pēc cietokšņa apmeklējuma dosimies uz piekrasti  Ja lidojumu laiki sakritīs ar mūsu izbraucienu, vērosim lidmašīnu nolaišanos Batumi lidostā </li>
+                <li style="margin-bottom: 6px;"><strong>Jūras diena Ureki.</strong> Dienu veltīsim pludmalei, pastaigām gar jūru un nesteidzīgām pusdienām </li>
+                <li style="margin-bottom: 6px;"><strong>Bahmaro kalnu ainavas.</strong> Agri no rīta dosimies cauri Gurijai uz Bahmaro  Iziesim pastaigā un baudīsim kalnu mieru  Šis ir garāks izbrauciens sezonai, kad ceļš piemērots braucienam </li>
+                <li><strong>Batumi un Gonio vienā dienā.</strong> Rītu pavadīsim pilsētas apskatē, bet pēcpusdienā dosimies uz Gonio cietoksni un pie jūras </li>
+            </ul>
+            <p><strong>Diena pēc jūsu vēlmēm.</strong> Pastāstiet, ko gribas piedzīvot — vairāk dabas, pastaigu, vietējo garšu vai atpūtas. Kopā saliksim maršrutu jūsu kompānijai un ceļošanas tempam.</p>
+            <p style="margin-top: 10px; font-style: italic; color: #64748b;">Visi izbraucieni sākas un beidzas Batumi. Ja vēlaties doties ceļā tieši no lidostas, dienas plānu pielāgosim ielidošanas laikam. Apmeklējumus saskaņosim ar laikapstākļiem, darba laikiem un jūsu vēlmēm.</p>
+        </div>
+    </div>
+    <a href="https://wa.me/9955574736764?text=Labdien!%20Vēlos%20pieteikties%201%20dienas%20izbraucienam%20no%20Batumi" target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+</div>
+        <!-- Poga uz augšu -->
+<div style="text-align: center; margin-top: 40px;">
+    <button onclick="scrollToTop()" style="background-color: #0b192c; color: #ffffff; border: none; padding: 12px 28px; border-radius: 25px; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(11, 25, 44, 0.15); transition: background-color 0.3s ease;">
+        Sākums ↑
+    </button>
+</div>
+</section>
+
+        <!-- KĀJENE -->
+        <footer class="full-width-band footer-band">
+            <div class="footer-author" style="background-color: #07101c; text-align: center; padding: 15px; color: #94a3b8;">
+                GruzijaTours © 2026
+            </div>
+        </footer>
+
+    </div>
+<script>
+function toggleDetails(id) {
+    const elements = document.getElementById(id);
+    const btn = event.target;
+    if (elements.style.display === "none") {
+        elements.style.display = "block";
+        btn.textContent = "Aizvērt ▲";
+    } else {
+        elements.style.display = "none";
+        btn.textContent = "Lasīt vairāk ▼";
+    }
+}
+// Maršrutu filtrēšana pēc dienu skaita
+function filterByDays(days, clickedBtn) {
+    // Atjauno aktīvās pogas vizuālo izskatu
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => {
+        btn.style.background = '#f1f5f9';
+        btn.style.color = '#0b192c';
+        btn.style.borderColor = '#cbd5e1';
+    });
+    if (clickedBtn) {
+        clickedBtn.style.background = '#0b192c';
+        clickedBtn.style.color = '#ffffff';
+        clickedBtn.style.borderColor = '#0b192c';
+    }
+
+    // Filtrē maršrutu kartītes
+    const tours = document.querySelectorAll('.tour-row');
+    tours.forEach(tour => {
+        const text = tour.innerText.toLowerCase();
+        if (days === 'all' || text.includes(days.toLowerCase())) {
+            tour.style.display = 'flex';
+        } else {
+            tour.style.display = 'none';
+        }
+    });
+}
+</script>
+<script src="script.js"></script>
+</body>
+</html>

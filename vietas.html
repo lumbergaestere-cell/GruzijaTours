@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Apskates vietas - GruzijaTours</title>
+    <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+</head>
+<body>
+
+    <div class="page-wrapper">
+        
+        <!-- AUGŠĒJĀ IZVĒLNE -->
+        <header class="container navbar">
+            <div class="logo-text">GruzijaTours</div>
+            <div class="nav-right">
+                <nav class="menu">
+                    <a href="index.html">Sākums</a>
+                    <a href="par-mums.html">Par mums</a>
+                    <a href="marsruti.html">Maršruti</a>
+                    <a href="vietas.html">Apskates vietas</a>
+                    <a href="galerija.html">Galerija</a>
+                </nav>
+            <!-- VALODU PĀRSLĒDZĒJS -->
+<!-- VALODU PĀRSLĒDZĒJS (arklasi notranslate, lai Google netulkotu pogu nosaukumus) -->
+<div class="lang-switcher notranslate" style="display: flex; gap: 6px; align-items: center; margin-left: 15px;" translate="no">
+    <button onclick="changeLanguage('lv')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇱🇻</button>
+    <button onclick="changeLanguage('ru')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇷🇺</button>
+    <button onclick="changeLanguage('en')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇬🇧</button>
+</div>
+<div id="google_translate_element" style="position: absolute; left: -9999px; top: -9999px;"></div>
+<div id="google_translate_element" style="display: none;"></div>
+            </div>
+        </header>
+
+        <!-- SATURA SADAĻA -->
+<section class="container" style="padding: 50px 40px;">
+    <h2 style="font-size: 2rem; color: #0b192c; text-align: center; margin-bottom: 10px;">Apskates vietas Gruzijā</h2>
+    <p style="text-align: center; color: #475569; margin-bottom: 40px; font-size: 1rem;">Iepazīsti skaistākās un vēsturiskākās vietas, kuras mēs apmeklēsim kopā ceļojumos.</p>
+
+    <div style="display: flex; flex-direction: column; gap: 25px;">
+
+        <!-- Vieta 1 -->
+        <div class="tour-row" style="flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 22px 26px;">
+            <div class="tour-info" style="flex: 1; min-width: 240px;">
+                <strong style="font-size: 1.25rem; color: #0b192c; display: block;">Tbilisi vecpilsētas ieliņas un sēra pirtis</strong>
+                <p style="color: #64748b; margin-top: 6px; margin-bottom: 0;">Galvaspilsētas sirds ar vēsturiskām koka mājām, mājīgiem pagalmiem un unikālajām sēra pirtīm.</p>
+            </div>
+            <button onclick="togglePlace('vieta-tbilisi')" class="read-more-btn">Lasīt vairāk ▼</button>
+            <div id="vieta-tbilisi" style="display: none; width: 100%; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 14px; color: #334155; line-height: 1.7;">
+                <p style="margin-top: 0;">Tbilisi vecpilsēta ir vieta, kur gadsimtiem ilgi krustojušās dažādas kultūras un arhitektūras stili. Šaurās, bruģētās ieliņas ar slīpajiem koka balkoniem ved garām senām baznīcām, mājīgām vīna pagrabiņu terasēm un mākslinieku darbnīcām.</p>
+                <p style="margin-bottom: 0;">Abanotubani rajonā atrodas slavenās sēra pirtis ar raksturīgajiem ķieģeļu kupoliem — tieši no šiem karstajiem avotiem pilsēta ieguvusi savu nosaukumu ("tbili" gruzīnu valodā nozīmē "silts"). Savukārt uzbraucot ar trošu vagoniņu līdz Narikala cietoksnim, paveras elpu aizraujoša panorāma pār visu Kūras upes ieleju.</p>
+            </div>
+        </div>
+
+        
+<!-- Vieta 2 -->
+<div class="tour-row" style="flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 22px 26px;">
+    <div class="tour-info" style="flex: 1; min-width: 240px;">
+        <strong style="font-size: 1.25rem; color: #0b192c; display: block;">Kazbeka kalni un Gergeti Trīsvienības baznīca</strong>
+        <p style="color: #64748b; margin-top: 6px; margin-bottom: 0;">Viens no skaistākajiem Kaukāza skatiem — sens baznīcas siluets pret varenā Kazbeka kalna fonu 2170 metru augstumā.</p>
+    </div>
+    <button onclick="togglePlace('vieta-kazbeki')" class="read-more-btn">Lasīt vairāk ▼</button>
+    <div id="vieta-kazbeki" style="display: none; width: 100%; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 14px; color: #334155; line-height: 1.7;">
+        <p style="margin-top: 0;">Ceļš uz Kazbeki (Stepantsmindu) ved pa leģendāro Gruzijas Kara ceļu cauri kalnu pārejām, garām Zhinvali ūdenskrātuvei un Ananuri cietoksnim. Katrs līkums atklāj arvien varenākas Kaukāza virsotnes un dziļas aizas.</p>
+        <p style="margin-bottom: 0;">Galvenais galamērķis ir 14. gadsimtā celtā Gergeti Svētās Trīsvienības baznīca, kas slejas uz klints virsotnes. Skaidrā laikā aiz tās pilnā krāšņumā atklājas vairāk nekā 5000 metrus augstais, sniegotais Kazbeka kalns — vieta, kur valda pilnīgs miers un kalnu varenība.</p>
+    </div>
+</div>
+
+<!-- Vieta 3 -->
+<div class="tour-row" style="flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 22px 26px;">
+    <div class="tour-info" style="flex: 1; min-width: 240px;">
+        <strong style="font-size: 1.25rem; color: #0b192c; display: block;">Vardzijas alu pilsēta un Rabati cietoksnis</strong>
+        <p style="color: #64748b; margin-top: 6px; margin-bottom: 0;">Klintīs izcirsta viduslaiku alu pilsēta un krāšņi atjaunotais Rabati cietoksnis Gruzijas dienvidos.</p>
+    </div>
+    <button onclick="togglePlace('vieta-vardzija')" class="read-more-btn">Lasīt vairāk ▼</button>
+    <div id="vieta-vardzija" style="display: none; width: 100%; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 14px; color: #334155; line-height: 1.7;">
+        <p style="margin-top: 0;">Vardzija ir unikāls 12. gadsimta klosteru komplekss, ko karalienes Tamāras valdīšanas laikā izcirta tieši stāvajā Erusheti kalna klintī. Kādreiz šeit atradās vairāk nekā 600 telpu 13 stāvos — baznīcas, dzīvojamās alas, vīna pagrabi un slepeni tuneļi, kas savienoja visas alas vienā pilsētā.</p>
+        <p style="margin-bottom: 0;">Turpat netālu Ahalcihē atrodas iespaidīgais Rabati cietoksnis — milzīgs komplekss ar akmens torņiem, mošeju, pilīm un skaistiem dārziem, no kura mūriem paveras skats uz apkārtējiem kalniem.</p>
+    </div>
+</div>
+
+<!-- Vieta 4 -->
+<div class="tour-row" style="flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 22px 26px;">
+    <div class="tour-info" style="flex: 1; min-width: 240px;">
+        <strong style="font-size: 1.25rem; color: #0b192c; display: block;">Kahetijas vīna reģions un Alazani ieleja</strong>
+        <p style="color: #64748b; margin-top: 6px; margin-bottom: 0;">Mājvieta senākajām vīna darīšanas tradīcijām pasaulē, vīna dārziem un viesmīlīgiem saimniekiem.</p>
+    </div>
+    <button onclick="togglePlace('vieta-kahetija')" class="read-more-btn">Lasīt vairāk ▼</button>
+    <div id="vieta-kahetija" style="display: none; width: 100%; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 14px; color: #334155; line-height: 1.7;">
+        <p style="margin-top: 0;">Kahetija ir Gruzijas vīndarības sirds, kur vīnu māla krūbēs (kvevri) gatavo jau vairāk nekā 8000 gadu. Braucot cauri auglīgajai Alazani ielejai, skatam paveras nebeidzami vīnogulāju lauki ar Lielā Kaukāza kalnu grēdu fonā.</p>
+        <p style="margin-bottom: 0;">Šeit apmeklēsim gan mājīgas ģimenes vīna darītavas, gan mīlestības pilsētu Signagi, ko ieskauj senie aizsargmūri, un baudīsim īstu gruzīnu viesmīlību pie bagātīgi klāta galda.</p>
+    </div>
+</div>
+<!-- Paplašināti un atmosfēriski apskates vietu apraksti -->
+<div class="tour-row" style="flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 22px 26px;">
+    <div class="tour-info" style="flex: 1; min-width: 240px;">
+        <strong style="font-size: 1.25rem; color: #0b192c; display: block;">Mestija un Ušguli — svanu torņi kalnos</strong>
+        <p style="color: #64748b; margin-top: 6px; margin-bottom: 0;">Augstkalnu Svanetijas sirds, kur akmens torņi, ledāju vēsums un nesteidzīga kalnu dzīve liek aizmirst laika ritējumu.</p>
+    </div>
+    <button onclick="togglePlace('det-svanetija-tornis')" class="read-more-btn">Lasīt vairāk ▼</button>
+    <div id="det-svanetija-tornis" style="display: none; width: 100%; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 14px; color: #334155; line-height: 1.7;">
+        <p style="margin-top: 0;">Svanetijā ir sajūta, ka laiks iet pavisam citā ātrumā. Mestijas ieliņās un augstāk kalnos — Ušguli — gadsimtiem seni aizsardzības torņi slejas tieši pret sniegotām virsotnēm un zaļām nogāzēm.</p>
+        <p style="margin-bottom: 0;">Te nav steigas: rīta gaiss ir dzidrs un vēss, pa ceļam bieži var sastapt gan lopus kalnu takās, gan vietējos iedzīvotājus, bet vakaros pie kopīga galda īpaši labi garšo silts ēdiens pēc dienas garajām ainavām. Ja laikapstākļi un pacēlājs ļauj, skats no Hatsvali kalnu puses parāda, cik plašs un varenīgs ir šis kalnu reģions.</p>
+    </div>
+</div>
+
+<div class="tour-row" style="flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 22px 26px;">
+    <div class="tour-info" style="flex: 1; min-width: 240px;">
+        <strong style="font-size: 1.25rem; color: #0b192c; display: block;">Bahmaro — kalnu pļavas un mierpilni saulrieti</strong>
+        <p style="color: #64748b; margin-top: 6px; margin-bottom: 0;">Augstkalnu vieta Gurijā, kur skuju koku smarža, plašas pļavas un klusums ļauj patiesi atvilkt elpu.</p>
+    </div>
+    <button onclick="togglePlace('det-bahmaro-vieta')" class="read-more-btn">Lasīt vairāk ▼</button>
+    <div id="det-bahmaro-vieta" style="display: none; width: 100%; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 14px; color: #334155; line-height: 1.7;">
+        <p style="margin-top: 0;">Ceļš uz Bahmaro caur Guriju jau pats par sevi ir piedzīvojums — ainavas pamazām mainās, līdz augšā atveras plašas kalnu pļavas un mierīga, gandrīz sapņaina atmosfēra.</p>
+        <p style="margin-bottom: 0;">Šī vieta ir kā radīta tiem, kuri vēlas pastaigas pa kalnu takām, dziļus ieelpas mirkļus tīrā kalnu gaisā un saulrietu vērošanu, kad debess krāsas lēnām pāriet vakarā. Tā kā Bahmaro ir augstkalnu vieta, šo maršrutu plānojam sezonā, kad ceļš ir drošs un piemērots braucienam.</p>
+    </div>
+</div>
+
+<div class="tour-row" style="flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 22px 26px;">
+    <div class="tour-info" style="flex: 1; min-width: 240px;">
+        <strong style="font-size: 1.25rem; color: #0b192c; display: block;">Mahunceti ūdenskritums un karalienes Tamāras tilts</strong>
+        <p style="color: #64748b; margin-top: 6px; margin-bottom: 0;">Zaļās Adžārijas pietura, kur ūdens šalkoņa, sens akmens tilts un mājas virtuves garšas saplūst vienā ceļojuma stāstā.</p>
+    </div>
+    <button onclick="togglePlace('det-mahunceti-vieta')" class="read-more-btn">Lasīt vairāk ▼</button>
+    <div id="det-mahunceti-vieta" style="display: none; width: 100%; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 14px; color: #334155; line-height: 1.7;">
+        <p style="margin-top: 0;">Tikai nelielā attālumā no jūras piekrastes sākas pavisam cita pasaule — zaļas kalnu nogāzes, izlocītas upes un vēsturiskais akmens tilts, kas atgādina par seniem ceļiem cauri Adžārijai.</p>
+        <p style="margin-bottom: 0;">Ūdenskrituma šalkoņa un kalnu vēsums te lieliski sader ar nesteidzīgu pusdienu pauzi, kur var nogaršot Adžārijas ēdienus, ielūkoties tuvējos Kedas apkārtnes ciematos vai ciemoties pie vietējiem vīndariem, ja vēlas dienu padarīt vēl bagātāku.</p>
+    </div>
+</div>
+
+<div class="tour-row" style="flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 22px 26px;">
+    <div class="tour-info" style="flex: 1; min-width: 240px;">
+        <strong style="font-size: 1.25rem; color: #0b192c; display: block;">Prometeja ala, Gorduli un Okaces kanjons</strong>
+        <p style="color: #64748b; margin-top: 6px; margin-bottom: 0;">Kontrastu diena netālu no Kutaisi — no vēsām pazemes zālēm un saldumiem līdz elpu aizraujošiem skatiem virs kanjona.</p>
+    </div>
+    <button onclick="togglePlace('det-kutaisi-daba-vieta')" class="read-more-btn">Lasīt vairāk ▼</button>
+    <div id="det-kutaisi-daba-vieta" style="display: none; width: 100%; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 14px; color: #334155; line-height: 1.7;">
+        <p style="margin-top: 0;">Šis virziens ir īsts atradums tiem, kam patīk mainīgas ainavas vienas dienas laikā: vispirms pazemes klusums un stalaktīti Prometeja alā (vai Baltajā alā), tad salda pietura Gorduli saldumu ražotnē.</p>
+        <p style="margin-bottom: 0;">Dienas kulminācija ir pastaiga pie Okaces kanjona, kur skati pāri dziļajai aizai un mežiem ļauj sajust dabas mērogu. Ir vērts paņemt ērtus apavus un mierīgu tempu, lai pietiek laika gan ceļam, gan skatiem.</p>
+    </div>
+</div>
+
+<div class="tour-row" style="flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 22px 26px;">
+    <div class="tour-info" style="flex: 1; min-width: 240px;">
+        <strong style="font-size: 1.25rem; color: #0b192c; display: block;">Kutaisi Zaļais tirgus un Sopromadzes vīna darītava</strong>
+        <p style="color: #64748b; margin-top: 6px; margin-bottom: 0;">Dzīvas tirgus krāsas un smaržas no rīta, bet pēcpusdienā — sirsnīgas sarunas pie glāzes mājas vīna.</p>
+    </div>
+    <button onclick="togglePlace('det-kutaisi-garsas-vieta')" class="read-more-btn">Lasīt vairāk ▼</button>
+    <div id="det-kutaisi-garsas-vieta" style="display: none; width: 100%; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 14px; color: #334155; line-height: 1.7;">
+        <p style="margin-top: 0;">Ja gribi saprast, kā dzīvo vietējie, sāc rītu Kutaisi Zaļajā tirgū — tur uzreiz jūtams īsts ikdienas ritms, garšvielu aromāti, sieri, zaļumi un gruzīnu saldumi, ko var paņemt līdzi arī mājupceļam.</p>
+        <p style="margin-bottom: 0;">Vēlāk doties uz Sopromadzes vīna darītavu nozīmē nevis vienkārši nodegustēt vīnu, bet paklausīties saimnieku stāstos par vīnogulājiem, tradīcijām un viņu pašu ieguldīto darbu — tas vienmēr paliek atmiņā visspilgtāk.</p>
+    </div>
+</div>
+
+<div class="tour-row" style="flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 22px 26px;">
+    <div class="tour-info" style="flex: 1; min-width: 240px;">
+        <strong style="font-size: 1.25rem; color: #0b192c; display: block;">Mcheta, Džvari un Svetichoveli</strong>
+        <p style="color: #64748b; margin-top: 6px; margin-bottom: 0;">Senā Gruzijas garīgā un vēsturiskā šūpulis ar skatu uz upju sateku un mājīgām ieliņām.</p>
+    </div>
+    <button onclick="togglePlace('det-mcheta-vieta')" class="read-more-btn">Lasīt vairāk ▼</button>
+    <div id="det-mcheta-vieta" style="display: none; width: 100%; margin-top: 15px; border-top: 1px solid #e2e8f0; padding-top: 14px; color: #334155; line-height: 1.7;">
+        <p style="margin-top: 0;">No Džvari klostera pakalna paveras viens no ikoniskākajiem skatiem Gruzijā — tur, kur satiekas divas upes ielejas lejā. Turpat netālu atrodas varenā Svetichoveli katedrāle un pati Mchetas pilsētiņa.</p>
+        <p style="margin-bottom: 0;">Tā ir vieta, kur vēsture nav tikai grāmatās, bet jūtama akmens sienās un klusajos pagalmos. Ļoti labi der gan kā nesteidzīga vienas dienas pietura no Tbilisi, gan kā pāreja garākos maršrutos uz kalniem vai Rietumgruziju.</p>
+    </div>
+</div>
+            <!-- Poga uz augšu -->
+<div style="text-align: center; margin-top: 40px;">
+    <button onclick="scrollToTop()" style="background-color: #0b192c; color: #ffffff; border: none; padding: 12px 28px; border-radius: 25px; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 12px rgba(11, 25, 44, 0.15); transition: background-color 0.3s ease;">
+        Sākums ↑
+    </button>
+</div>
+        </section>
+
+        <!-- KĀJENE -->
+        <footer class="full-width-band footer-band">
+            <div class="footer-author" style="background-color: #07101c; text-align: center; padding: 15px; color: #94a3b8;">
+                GruzijaTours © 2026
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+    function togglePlace(id, btn) {
+        const el = document.getElementById(id);
+        if (el.style.display === "none") {
+            el.style.display = "block";
+            btn.textContent = "Aizvērt ▲";
+        } else {
+            el.style.display = "none";
+            btn.textContent = "Lasīt vairāk ▼";
+        }
+    }
+    </script>
+<script src="script.js"></script>
+</body>
+</html>

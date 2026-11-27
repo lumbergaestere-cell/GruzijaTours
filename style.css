@@ -1,0 +1,998 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0b192c; /* Tumšs fons visai lapai aiz rāmja */
+    color: #1e293b;
+}
+
+/* Centrētais lapas rāmis ar elegantu ēnu */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Pilna platuma joslas */
+.full-width-band {
+    width: 100%;
+}
+
+/* --- VIENOTA UN TĪRA NAVIGĀCIJA --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #0b192c; /* Vai tavs esošais fons */
+    
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.menu {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.menu a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.menu a:hover {
+    color: #25D366; /* Vai cita akcenta krāsa, kas tev patīk */
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    font-size: 0.9rem;
+    color: #0b192c;
+    background: transparent;
+}
+
+.menu a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.menu a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* 2. GALVENAIS VIRSRAKSTS AR BILDI */
+.hero-section {
+    position: relative;
+    height: 360px;
+    background: linear-gradient(135deg, #0b192c, #1e3e62);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-bg {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    bottom: 20px;
+    width: 48%;
+    height: calc(100% - 40px);
+    object-fit: cover; /* Smuki aizpilda visu lodziņu bez baltām malām */
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.hero-overlay {
+    position: relative;
+    z-index: 2;
+    width: 52%;
+    padding: 40px;
+    color: #ffffff;
+}
+
+.hero-overlay h1 {
+    font-size: 2.1rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.hero-overlay p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    color: #cbd5e1;
+}
+
+/* --- PROMO BLOKA POGAS --- */
+.promo-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.btn-light {
+    background-color: #ffffff;
+    color: #0b192c;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 2px solid #ffffff;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: inline-block;
+}
+
+.btn-light:hover {
+    background-color: #25D366;
+    border-color: #25D366;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #ffffff;
+    padding: 13px 28px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 2px solid #ffffff;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.btn-outline:hover {
+    background-color: #ffffff;
+    color: #0b192c;
+    transform: translateY(-3px);
+}
+/* 3. ZIŅU BLOKI */
+.news-section {
+    display: flex;
+    gap: 25px;
+    padding: 40px;
+    background-color: #f8fafc;
+}
+
+.news-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #e2e8f0;
+}
+
+.news-img {
+    height: 150px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.news-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Smuki aizpilda kartītes attēlu vietu */
+    transition: transform 0.3s;
+}
+
+.news-card:hover .news-img img {
+    transform: scale(1.03);
+}
+
+.news-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    color: #0b192c;
+    font-weight: 600;
+}
+
+.read-more {
+    align-self: flex-start;
+    font-size: 0.85rem;
+    color: #1e3e62;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+/* 4. REKLĀMAS JOSLA */
+.promo-band {
+    background: linear-gradient(135deg, #0b192c, #1e3e62);
+}
+
+.promo-content {
+    background: transparent; /* Noņem balto fonu šim blokam */
+    box-shadow: none;
+    color: #ffffff;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.promo-content h2 {
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.promo-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* 5. TUKŠĀ SADALĪTĀJJOSLA */
+.divider-band {
+    background-color: #0b192c;
+    height: 15px;
+}
+
+.empty-box {
+    height: 15px;
+}
+
+/* 6. SLAIDERIS */
+.slider-section {
+    position: relative;
+    height: 350px;
+    background-color: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.slider-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    color: #ffffff;
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 5px 15px;
+    border-radius: 50%;
+    user-select: none;
+    transition: background 0.2s;
+    z-index: 10;
+}
+
+.arrow:hover {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.left-arrow { 
+    left: 20px; /* Piespiež kreiso bultiņu smuki pie kreisās malas */
+}
+
+.right-arrow { 
+    right: 20px; /* Piespiež labo bultiņu pie labās malas */
+}
+
+.dots {
+    position: absolute;
+    bottom: 15px;
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+
+.dot.active {
+    background: #ffffff;
+}
+
+/* 7. TEKSTS UN TABULA */
+.info-section {
+    padding: 40px;
+    background-color: #ffffff;
+}
+
+.info-section h2 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    color: #0b192c;
+}
+
+.info-section p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #475569;
+}
+
+.info-list {
+    margin-left: 20px;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #334155;
+}
+
+.info-table {
+    width: 100%;
+    border: 1px solid #e2e8f0;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.info-table tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.info-table td {
+    padding: 15px 20px;
+    width: 33.33%;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* 8. KĀJENE (FOOTER) */
+.footer-band {
+    background-color: #0b192c;
+    color: #ffffff;
+}
+
+.footer-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 40px;
+    border-bottom: 1px solid #1e3e62;
+}
+
+.footer-logo {
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.footer-menu {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+    gap: 6px;
+}
+
+.footer-menu a {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+.footer-menu a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.footer-author {
+    text-align: center;
+        padding: 15px;
+    font-size: 0.85rem;
+    color: #94a3b8;
+    background-color: #07101c;
+}
+/* --- GALERIJAS SADAĻA --- */
+.gallery-section {
+    padding: 50px 40px;
+    background-color: #f8fafc;
+}
+
+.gallery-section h2 {
+    font-size: 2rem;
+    color: #0b192c;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.gallery-subtitle {
+    text-align: center;
+    color: #475569;
+    margin-bottom: 40px;
+    font-size: 1rem;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+}
+
+/* Sakārto bildes 3 smukās kolonnās */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.gallery-item {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 16px rgba(11, 25, 44, 0.08);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(11, 25, 44, 0.18);
+}
+
+.gallery-img-box {
+    width: 100%;
+    height: 250px;
+    background-color: #0b192c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.gallery-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Šis pasargā bildi no izstiepšanās un smuki aizpilda lodziņu */
+    object-position: center;
+}
+
+
+.gallery-item:hover .gallery-img-box img {
+    transform: scale(1.05);
+}
+
+.gallery-caption {
+    
+    font-size: 0.95rem;
+    color: #0b192c;
+    font-weight: 600;
+    text-align: center;
+    background-color: #ffffff;
+    border-top: 2px solid #1e3e62;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* --- EKSKURSIJU SARAKSTS UN WHATSAPP POGAS --- */
+.tour-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease;
+}
+
+.tour-row:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(11, 25, 44, 0.08);
+}
+
+.tour-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #0b192c;
+    font-size: 1rem;
+}
+
+.tour-days {
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
+.whatsapp-btn {
+    background-color: #0d9d0d; /* WhatsApp zaļā krāsa, kas lieliski izceļas uz zilā fona */
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.2s, transform 0.2s;
+    display: inline-block;
+}
+
+.whatsapp-btn:hover {
+    background-color: #20ba5a;
+    transform: scale(1.03);
+}
+.read-more-btn {
+    background-color: #0b192c;
+    color: #ffffff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.read-more-btn:hover {
+    background-color: #1e3e62;
+}
+/* --- KARTĪŠU "LASĪT VAIRĀK" PODZIŅAS --- */
+.card-btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 18px;
+    background-color: #0b192c;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.card-btn:hover {
+    background-color: #1e3e62;
+    transform: translateY(-2px);
+}
+/* --- KONTAKTU KARTĪŠU STILI --- */
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 20px;
+    border-radius: 12px;
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    gap: 8px;
+    text-align: center;
+}
+
+.contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.contact-card strong {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.-card span:last-child {
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+@media screen and (max-width: 600px) {
+    /* Navigācijas konteiners mobilajiem */
+    .navbar {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 15px 10px !important;
+        gap: 10px !important;
+    }
+
+    .logo-text {
+        font-size: 1.2rem !important;
+        text-align: center !important;
+    }
+
+    .nav-right {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+
+    /* Izvēlnes saites (Sākums, Par mums, Maršruti u.c.) */
+    .menu {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        gap: 6px 12px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .menu a {
+        font-size: 0.85rem !important;
+        padding: 4px 8px !important;
+    }
+}@media screen and (max-width: 600px) {
+    /* 1. Sākumlapas 3 ziņu/maršrutu kartītes (.news-section un .news-card) */
+    .news-section {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 20px !important;
+        padding: 20px 15px !important;
+    }
+
+    .news-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .news-img {
+        width: 100% !important;
+        height: 220px !important;
+    }
+
+    .news-img img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    /* 2. Sākuma baneris (.hero-section), lai teksts un bilde nespiestos kopā */
+    .hero-section {
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 20px 15px !important;
+        height: auto !important;
+    }
+
+    .hero-bg {
+        position: static !important;
+        width: 100% !important;
+        height: 220px !important;
+        object-fit: cover !important;
+        border-radius: 12px;
+        margin-bottom: 15px;
+    }
+
+    .hero-overlay {
+        position: static !important;
+        width: 100% !important;
+        padding: 0 !important;
+        background: transparent !important;
+        text-align: center !important;
+    }
+
+    .hero-buttons {
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+    }
+
+/* Galerijas sakārtošana uz telefona */
+    .gallery-section {
+        padding: 30px 15px !important;
+    }
+
+    .gallery-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important; /* 1 liela kolonna uz telefona */
+        gap: 20px !important;
+    }
+
+    .gallery-img-box {
+        height: 240px !important;
+    }
+
+    .gallery-img-box img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        cursor: zoom-in;
+    }
+    @media screen and (max-width: 600px) {
+    /* Visas navigācijas pamats mobilajam */
+    header.navbar, .navbar {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 100% !important;
+        padding: 15px 10px !important;
+        box-sizing: border-box !important;
+        gap: 12px !important;
+        position:static !important;
+
+    }
+
+    /* Logo teksts */
+    .logo-text, header .logo-text {
+        font-size: 1.3rem !important;
+        text-align: center !important;
+        margin: 0 !important;
+    }
+
+    /* Labais bloks, kur atrodas izvēlne un valodas */
+    .nav-right {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        width: 100% !important;
+        gap: 10px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Izvēlnes saites (Sākums, Par mums u.c.) */
+    .menu, nav ul, .nav-links {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
+        gap: 6px 10px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none !important;
+    }
+
+    .menu a, nav a, .nav-links a {
+        font-size: 0.85rem !important;
+        padding: 6px 12px !important;
+        border-radius: 16px !important;
+    }
+
+    /* Valodu pārslēdzējs (LV RU EN) */
+    .lang-switcher {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        margin: 5px 0 0 0 !important;
+        gap: 8px !important;
+    }
+
+    .lang-switcher button {
+        padding: 4px 10px !important;
+        font-size: 0.75rem !important;
+    }
+}
+}
+/* Agresīvāka Google joslas paslēpšana */
+body > .skiptranslate,
+#goog-gt-tt,
+.goog-te-banner-frame {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    width: 0 !important;
+}
+
+body {
+    top: 0 !important;
+    min-height: 100vh;
+}
+.skiptranslate iframe,
+.goog-te-banner-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd {
+  display: none !important;
+  height: 0 !important;
+}
+
+body {
+  top: 0 !important;
+  position: static !important;
+}
+/* --- MODERNAS UN SMUKAS NAVIGĀCIJAS POGAS --- */
+
+/* Pats augšējais navigācijas bloks */
+header.navbar, .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background-color: #0b192c; /* Tumši zons, pieskaņots kopējam stilam */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logo teksts */
+.logo-text, header .logo-text {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+/* Izvēlnes saraksts */
+.menu, nav ul, .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Pašas izvēlnes saites / pogas */
+.menu a, nav a, .nav-links a {
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 8px 16px;
+    border-radius: 20px; /* Glīti noapaļotas kapsulas forma */
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Efekts, kad uzbrauc ar peli */
+.menu a:hover, nav a:hover, .nav-links a:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px); /* Neliels pacelšanās efekts */
+}
+
+/* Valodu pārslēdzēja pogas (LV, RU, EN) */
+.lang-switcher button {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    padding: 6px 12px !important;
+    border-radius: 15px !important;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.lang-switcher button:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    border-color: #ffffff !important;
+}
+
+/* Mobilā versija (līdz 600px) */
+@media screen and (max-width: 600px) {
+    header.navbar, .navbar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px 10px;
+        position:fixed
+    }
+    
+    .menu, nav ul, .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .menu a, nav a, .nav-links a {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+}
+/* --- PILNEKRĀNA BILŽU SKATĪTĀJS (LIGHTBOX) --- */
+.gallery-img-box img,
+.gallery-grid img {
+    cursor: pointer;
+}
+
+.lightbox-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(11, 25, 44, 0.92);
+    backdrop-filter: blur(6px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    box-sizing: border-box;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+}
+
+.lightbox-overlay.is-open {
+    display: flex;
+    opacity: 1;
+}
+
+.lightbox-img {
+    max-width: 92vw;
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 14px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-caption {
+    margin-top: 14px;
+    max-width: 720px;
+    text-align: center;
+    color: #f8fafc;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.lightbox-close {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 1.7rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.06);
+}

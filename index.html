@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Ceļojumi Gruzijā kopā ar Iritu</title>
+    <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="/images/favicon.webp">
+</head>
+<body>
+
+    <div class="page-wrapper">
+        
+        <header class="container navbar">
+    <div class="logo-text">GruzijaTours</div>
+    <nav class="menu">
+       
+        <a href="par-mums.html">Par mums</a>
+        <a href="kontakti.html">Kontakti</a>
+        <a href="galerija.html">Galerija</a>
+        <a href="marsruti.html">Maršruti</a>
+        <a href="vietas.html">Apskates vietas</a>
+    </nav>
+<!-- VALODU PĀRSLĒDZĒJS -->
+<!-- VALODU PĀRSLĒDZĒJS (arklasi notranslate, lai Google netulkotu pogu nosaukumus) -->
+<div class="lang-switcher notranslate" style="display: flex; gap: 6px; align-items: center; margin-left: 15px;" translate="no">
+    <button onclick="changeLanguage('lv')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇱🇻</button>
+    <button onclick="changeLanguage('ru')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇷🇺</button>
+    <button onclick="changeLanguage('en')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇬🇧</button>
+</div>
+<div id="google_translate_element" style="position: absolute; left: -9999px; top: -9999px;"></div>
+<div id="google_translate_element" style="display: none;"></div>
+</header>
+
+<div id="google_translate_element" style="display: none;"></div>
+        <!-- GALVENAIS VIRSRAKSTS AR FONA BILDI -->
+        <section class="container hero-section">
+            <img src="images/gruzija.jpeg" alt="Gruzijas ainava" class="hero-bg">
+            <div class="hero-overlay">
+                <h1>Atklāj Gruzijas burvību!</h1>
+                <p>Nepaizmirstami ceļojumi, senatnīgas tradīcijas, Kaukāza kalnu ainavas un sirsnīga viesmīlība kopā ar pieredzējušu gidu.</p>
+                <div class="hero-buttons">
+    <a href="par-mums.html" class="btn-light">Par mums</a>
+    <a href="https://wa.me/995574736764?text=Labdien!%20Interesē%20ceļojums%20uz%20Gruziju." target="_blank" class="btn-outline">Pieteikties</a>
+</div>
+            </div>
+        </section>
+
+        <!-- 3 ZIŅU BLOKI -->
+        <section class="container news-section">
+            <div class="news-card">
+                <div class="news-img">
+                    <img src="images/kazbegi.webp" alt="Kazbeka kalns">
+                </div>
+                <h3>Kaukāza kalnu virsotnes</h3>
+                <a href="vietas.html" class="card-btn">Lasīt vairāk →</a>
+            </div>
+
+            <div class="news-card">
+                <div class="news-img">
+                    <img src="images/kahetija.jpeg" alt="Kahetijas vīna dārzi">
+                </div>
+                <h3>Kahetijas vīna ceļš un tradīcijas</h3>
+                <a href="vietas.html" class="card-btn">Lasīt vairāk →</a>
+            </div>
+
+            <div class="news-card">
+                <div class="news-img">
+                    <img src="images/tbilisi (1).webp" alt="Vecā Tbilisi">
+                </div>
+                <h3>Tbilisi vecpilsēta</h3>
+                <a href="vietas.html" class="card-btn">Lasīt vairāk →</a>
+            </div>
+        </section>
+
+        <!-- REKLĀMAS JOSLA (PA VISU PLATUMU) -->
+        <section class="full-width-band promo-band">
+    <div class="container promo-content">
+        <h2>Rezervē savu sapņu ceļojumu jau šodien!</h2>
+        <div class="promo-buttons">
+            <!-- 1. poga (baltā): aizved uz mammas WhatsApp -->
+            <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20uzzināt%20vairāk%20par%20ceļojumu%20iespējām%20Gruzijā." target="_blank" class="btn-light" style="text-decoration: none; display: inline-block;">Sazināties WhatsApp</a>
+            
+            <!-- 2. poga (caurspīdīgā): aizved uz maršrutu lapu -->
+            <a href="marsruti.html" class="btn-outline" style="text-decoration: none; display: inline-block;">Apskatīt maršrutus</a>
+        </div>
+    </div>
+</section>
+
+        <!-- TUKŠA SADALĪTĀJJOSLA -->
+        <div class="full-width-band divider-band">
+            <div class="container empty-box"></div>
+        </div>
+
+      <!-- SLAIDERIS -->
+<section class="container slider-section">
+    <span class="arrow left-arrow">&#8592;</span>
+    
+    <!-- Šeit ir viena bilde ar id="slider-img" un pareizo ceļu uz mapi "images/" -->
+    <img id="slider-img" src="images/gruzijaslides.jpeg" alt="Bilde pa visu platumu" class="slider-img">
+    
+    
+    <span class="arrow right-arrow">&#8594;</span>
+    <div class="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+</section>
+
+</section>
+
+        <!-- TEKSTA UN TABULAS SADAĻA -->
+        <section class="container info-section">
+            <h2>Kāpēc izvēlēties ceļojumu uz Gruziju?</h2>
+            <p>Mēs organizējam individuālas un nelielu grupu ekskursijas pa skaistākajām Gruzijas vietām. Katrs maršruts tiek pielāgots tieši tavām vēlmēm un interesēm.</p>
+            
+            
+            <!-- EKSKURSIJU MARŠRUTI UN WHATSAPP POGA -->
+<div class="tours-table-section" style="margin-top: 35px;">
+    <h3 style="color: #0b192c; margin-bottom: 20px; font-size: 1.4rem;">Mūsu populārākie maršruti</h3>
+    
+    
+
+    <div class="tour-row">
+        <div class="tour-info">
+            <strong>"Pirmoreiz Gruzijā"</strong>
+            <span class="tour-days">7 dienas</span>
+        </div>
+        <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20uzzināt%20vairāk%20par%20Pirmoreiz%20Gruzijā%20ekskursiju." target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+    </div>
+
+    <div class="tour-row">
+        <div class="tour-info">
+            <strong>Kutaisi un Rača</strong>
+            <span class="tour-days">7 diena</span>
+        </div>
+        <a href="https://wa.me/995574736764?text=Labdien!%20Vēlos%20uzzināt%20vairāk%20par%20Kutaisi%20un%20Rača%20ekskursiju." target="_blank" class="whatsapp-btn">Pieteikties WhatsApp</a>
+    </div>
+</div>
+            </table>
+        </section>
+
+        <!-- KĀJENE (FOOTER) PA VISU PLATUMU -->
+        <footer class="full-width-band footer-band">
+            <div class="container footer-grid">
+                <div class="footer-logo">GruzijaTours</div>
+                <div class="footer-empty"></div>
+                <div class="footer-menu">
+                    <strong>Izvēlne</strong>
+                    <a href="index.html">Sākums</a>
+                    <a href="par-mums.html">Par mums</a>
+                    <a href="kontakti.html">Kontakti</a>
+                    <a href="galerija.html">Galerija</a>
+                </div>
+            </div>
+            <div class="container footer-author">
+                <b>Autors:</b> <i>Adriana Katarina Lumberga</i>
+            </div>
+        </footer>
+
+    </div>
+<script src="script.js"></script>
+<footer class="full-width-band footer-band">
+            <div class="footer-author" style="background-color: #07101c; text-align: center; padding: 15px; color: #94a3b8;">
+                GruzijaTours © 2026
+            </div>
+        </footer>
+</body>
+</html>

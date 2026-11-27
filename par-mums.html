@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Par mums - GruzijaTours</title>
+    <link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+</head>
+<body>
+
+    <div class="page-wrapper">
+        
+        <!-- AUGŠĒJĀ IZVĒLNE (vienota ar pārējām lapām) -->
+        <header class="container navbar">
+            <div class="logo-text">GruzijaTours</div>
+            <div class="nav-right">
+                <nav class="menu">
+                    <a href="index.html">Sākums</a>
+                    <a href="par-mums.html">Par mums</a>
+                    <a href="marsruti.html">Maršruti</a>
+                    <a href="vietas.html">Apskates vietas</a>
+                    <a href="galerija.html">Galerija</a>
+                </nav>
+            <!-- VALODU PĀRSLĒDZĒJS -->
+<!-- VALODU PĀRSLĒDZĒJS (arklasi notranslate, lai Google netulkotu pogu nosaukumus) -->
+<div class="lang-switcher notranslate" style="display: flex; gap: 6px; align-items: center; margin-left: 15px;" translate="no">
+    <button onclick="changeLanguage('lv')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇱🇻</button>
+    <button onclick="changeLanguage('ru')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇷🇺</button>
+    <button onclick="changeLanguage('en')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇬🇧</button>
+</div>
+<div id="google_translate_element" style="position: absolute; left: -9999px; top: -9999px;"></div>
+<div id="google_translate_element" style="display: none;"></div>
+            </div>
+        </header>
+
+        <!-- GALVENAIS STĀSTS PAR GIDI -->
+        <section class="container" style="padding: 50px 40px;">
+            <h2 style="font-size: 2rem; color: #0b192c; text-align: center; margin-bottom: 10px;">Par mums un mūsu ceļojumiem</h2>
+            <p style="text-align: center; color: #475569; margin-bottom: 40px; font-size: 1rem;">Sirsnīga Gruzijas iepazīšana kopā ar vietējo pieredzi un individuālu pieeju.</p>
+
+            <!-- Iepazīšanās bloks -->
+            <div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 16px; padding: 30px; margin-bottom: 30px;">
+                <strong style="font-size: 1.4rem; color: #0b192c;">Sveicināti Gruzijā! Esmu Irita — jūsu gide un ceļabiedre</strong>
+                <p style="color: #334155; line-height: 1.7;">
+                    Gruzija nav tikai skaisti kalni, senas baznīcas un garda virtuve — tā ir sajūta, cilvēki un nesteidzīgi mirkļi, kuros gribas apstāties un vienkārši izbaudīt apkārtni. Dzīvojot šeit uz vietas, es palīdzu ceļotājiem no Latvijas un citām valstīm ieraudzīt īsto, autentisko Gruziju bez steigas un lielu tūristu autobusu drūzmas.
+                </p>
+                <p style="color: #334155; line-height: 1.7;">
+                    Neatkarīgi no tā, vai šī ir jūsu pirmā reize Gruzijā un vēlaties apskatīt Tbilisi, Mchetu un Vardziju, vai arī vēlaties doties dziļāk kalnos uz Raču, Kazbeki vai Adžāriju — katru maršrutu pielāgojam tieši jūsu ģimenei, pārim vai draugu kompānijai.
+                </p>
+            </div>
+
+            <!-- Trīs galvenās priekšrocības (kas sasaucas ar maršrutiem) -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 40px;">
+                
+                <div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 10px; padding: 25px;">
+                    <strong style="font-size: 1.15rem; color: #0b192c;">Elastīgs un nesteidzīgs temps</strong>
+                    <p style="color: #475569; line-height: 1.6; font-size: 0.95rem;">
+                        Mēs neskrienam pēc stingra pulksteņa. Ja pa ceļam ieraugām skaistu skatu laukumu, vietējo tirgu vai mājīgu kafejnīcu pie jūras — piestājam un izbaudām.
+                    </p>
+                </div>
+
+                <div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 10px; padding: 25px;">
+                    <strong style="font-size: 1.15rem; color: #0b192c;">Īsta vietējā garša</strong>
+                    <p style="color: #475569; line-height: 1.6; font-size: 0.95rem;">
+                        Apmeklējam pārbaudītas ģimenes vīna darītavas Kahetijā un Imeretijā, nogaršojam īstu Adžārijas hačapuri un iepazīstam vietējos saimniekus.
+                    </p>
+                </div>
+
+                <div class="tour-row" style="flex-direction: column; align-items: flex-start; gap: 10px; padding: 25px;">
+                    <strong style="font-size: 1.15rem; color: #0b192c;">Saziņa dzimtajā valodā</strong>
+                    <p style="color: #475569; line-height: 1.6; font-size: 0.95rem;">
+                        Visu ceļojuma laiku esmu līdzās, palīdzu saprasties ar vietējiem, parūpējos par ērtu transportu un pielāgoju plānu arī laikapstākļiem.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Aicinājums uz saziņu vai maršrutiem -->
+            <div style="background-color: #0b192c; color: #ffffff; padding: 35px; border-radius: 12px; text-align: center;">
+                <h3 style="font-size: 1.5rem; margin-bottom: 12px;">Gatavi savam ceļojumam uz Gruziju?</h3>
+                <p style="color: #cbd5e1; margin-bottom: 25px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+                    Apskatiet mūsu sagatavotos maršrutus vai uzrakstiet man WhatsApp — kopā izplānosim tieši tādu atpūtu, kādu vēlaties!
+                </p>
+                <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                    <a href="https://wa.me/995574736764?text=Labdien,%20Irita!%20Vēlos%20uzzināt%20vairāk%20par%20ceļojumu%20uz%20Gruziju." target="_blank" class="whatsapp-btn" style="padding: 12px 26px; font-size: 0.95rem;">Uzrakstīt WhatsApp</a>
+                    <a href="marsruti.html" class="btn-outline" style="padding: 10px 24px;">Apskatīt maršrutus</a>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- KĀJENE -->
+        <footer class="full-width-band footer-band">
+            <div class="footer-author" style="background-color: #07101c; text-align: center; padding: 15px; color: #94a3b8;">
+                GruzijaTours © 2026
+            </div>
+        </footer>
+
+    </div>
+<script src="script.js"></script>
+</body>
+</html>
