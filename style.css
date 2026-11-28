@@ -1155,3 +1155,74 @@ header.navbar, .navbar {
   transform: translateY(-3px);
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
 }
+.tour-terms {
+  max-width: 920px;
+  margin: 24px auto;
+  padding: 24px;
+  border-radius: 20px;
+  background: #f7f9fc;
+  border: 1px solid #e2e8f0;
+}
+
+.tour-terms__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tour-terms__box {
+  background: #ffffff;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 18px rgba(11, 25, 44, 0.05);
+}
+
+.tour-terms__box h3 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  color: #0b192c;
+}
+
+.tour-terms__box ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tour-terms__box li {
+  position: relative;
+  padding-left: 20px;
+  margin: 0;
+  color: #334155;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.tour-terms__box li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #0b192c;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .tour-terms {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .tour-terms__grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .tour-terms__box {
+    padding: 16px 18px;
+  }
+}
