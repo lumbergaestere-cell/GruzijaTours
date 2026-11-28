@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atsauksmes — GruzijaTours</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+  .reviews-section {
+    padding: 50px 40px 64px;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .review-photo-trigger {
+    all: unset;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 6px 18px rgba(11, 25, 44, 0.08);
+  }
+
+  .review-photo-trigger img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (max-width: 768px) {
+    .reviews-section {
+      padding: 28px 18px 44px;
+    }
+
+    .reviews-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .review-photo-trigger {
+      aspect-ratio: 4 / 3;
+      border-radius: 18px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- AUGŠĒJĀ IZVĒLNE (vienota ar pārējām lapām) -->
+    <header class="container navbar">
+      <div class="logo-text">GruzijaTours</div>
+      <div class="nav-right">
+        <nav class="menu">
+          <a href="index.html">Sākums</a>
+          <a href="par-mums.html">Par mums</a>
+          <a href="marsruti.html">Maršruti</a>
+          <a href="vietas.html">Apskaites vietas</a>
+          <a href="galerija.html">Galerija</a>
+        </nav>
+
+        <!-- VALODU PĀRSLĒDZĒJS (ar klasi notranslate, lai Google netulkotu pogu nosaukumus) -->
+        <div class="lang-switcher notranslate" style="display: flex; gap: 6px; align-items: center; margin-left: 15px;" translate="no">
+          <button onclick="changeLanguage('lv')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇱🇻</button>
+          <button onclick="changeLanguage('ru')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇷🇺</button>
+          <button onclick="changeLanguage('en')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇬🇧</button>
+        </div>
+        <div id="google_translate_element" style="display: none;"></div>
+      </div>
+    </header>
+
+    <section class="container reviews-section">
+  <h2 style="font-size: 2rem; color: #0b192c; text-align: center; margin-bottom: 10px;">
+    Atsauksmes
+  </h2>
+  <p style="text-align: center; color: #475569; margin: 0 auto 24px; max-width: 620px; font-size: 0.98rem; line-height: 1.55;">
+    Īsti ieraksti no mūsu viesu mājas atsauksmju bloknota. Uzspied uz bildes, lai redzētu to veselu.
+  </p>
+
+  <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px 20px; margin: 0 auto 28px; max-width: 960px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;">
+    <p style="margin: 0; color: #0b192c; line-height: 1.5; font-size: 0.95rem;">
+      Ja gribi atrast savu atsauksmi šeit, piesakies — uzraksti mums, kad biji ciemos vai kāds bija tavs vārds, un palīdzēsim to atrast.
+    </p>
+    
+  </div>
+
+  <div class="reviews-grid">
+    <button type="button" class="review-photo-trigger" data-src="images/atsauksme.jpeg">
+      <img src="images/atsauksme.jpeg" alt="Viesu atsauksmes ieraksts bloknotā" loading="lazy">
+    </button>
+
+    <button type="button" class="review-photo-trigger" data-src="images/atsauksme2.jpeg">
+      <img src="images/atsauksme2.jpeg" alt="Viesu atsauksmes ieraksts bloknotā" loading="lazy">
+    </button>
+  </div>
+</section>
+    </section>
+  </div>
+
+  <div id="fullPhotoModal" style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(6, 15, 28, 0.9); padding: 24px; align-items: center; justify-content: center;">
+    <button type="button" id="closeFullPhotoModal" aria-label="Aizvērt" style="position: fixed; top: 20px; right: 24px; border: none; border-radius: 999px; width: 42px; height: 42px; background: rgba(255,255,255,0.2); color: #ffffff; font-size: 1.5rem; cursor: pointer; line-height: 1; z-index: 10000;">
+      ×
+    </button>
+    <img id="fullPhotoImg" src="" alt="" style="max-width: 92vw; max-height: 88vh; width: auto; height: auto; object-fit: contain; border-radius: 12px; display: block; background: #ffffff; box-shadow: 0 12px 36px rgba(0,0,0,0.45);">
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      const modal = document.getElementById('fullPhotoModal');
+      const modalImg = document.getElementById('fullPhotoImg');
+      const closeBtn = document.getElementById('closeFullPhotoModal');
+      const triggers = document.querySelectorAll('.review-photo-trigger');
+
+      if (!modal || !modalImg || !closeBtn) return;
+
+      function openModal(src, altText) {
+        if (!src) return;
+        modalImg.src = src;
+        modalImg.alt = altText || 'Atsauksmes bilde pilnā skatā';
+        modal.style.display = 'flex';
+      }
+
+      function closeModal() {
+        modal.style.display = 'none';
+        modalImg.removeAttribute('src');
+      }
+
+      triggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const imgInside = btn.querySelector('img');
+          const src = (imgInside && imgInside.getAttribute('src')) || btn.dataset.src || '';
+          const alt = imgInside ? imgInside.getAttribute('alt') : '';
+          openModal(src, alt);
+        });
+      });
+
+      closeBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.style.display === 'flex') {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
