@@ -1265,3 +1265,46 @@ header.navbar, .navbar {
   color: #0b192c;
   border-color: #ffffff;
 }
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.hero-buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-buttons a:hover {
+  transform: translateY(-2px);
+}
+
+.hero-buttons a.hero-btn--light,
+.hero-buttons a.btn-light {
+  background: #ffffff;
+  color: #0b192c;
+  border: 1.5px solid #ffffff;
+}
+
+.hero-buttons a.hero-btn--outline,
+.hero-buttons a.btn-outline {
+  background: transparent;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+}
+
+.hero-buttons a.hero-btn--outline:hover,
+.hero-buttons a.btn-outline:hover {
+  background: #ffffff;
+  color: #0b192c;
+  border-color: #ffffff;
+}
