@@ -1,132 +1,338 @@
 <!DOCTYPE html>
 <html lang="lv">
 <head>
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta charset="UTF-8">
-    <title>Par mums - GruzijaTours</title>
-    <link rel="stylesheet" href="style.css">
-<link rel="icon" type="image/png" href="/images/favicon.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Par mums — GruzijaTours</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <style>
+    body,
+    .page-wrapper {
+      background: #0b192c;
+      color: #0b192c;
+    }
+
+    .about-hero-banner {
+      background: #0b192c;
+      color: #ffffff;
+      padding: 44px 40px;
+    }
+
+    .about-hero-banner__inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .about-hero-banner h1 {
+      margin: 0 0 8px;
+      font-size: 2.1rem;
+      color: #ffffff;
+    }
+
+    .about-hero-banner p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .about-main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 40px 64px;
+    }
+
+    .about-profile-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: minmax(240px, 320px) 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(11, 25, 44, 0.05);
+    }
+
+    .about-photo-frame {
+      width: 100%;
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 8px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-photo-frame img {
+      max-width: 100%;
+      max-height: 360px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .about-profile-text h2 {
+      margin: 0 0 12px;
+      font-size: 1.65rem;
+      color: #0b192c;
+    }
+
+    .about-profile-text p {
+      margin: 0;
+      color: #334155;
+      font-size: 1rem;
+      line-height: 1.68;
+    }
+
+    .about-trips-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(11, 25, 44, 0.05);
+    }
+
+    .about-trips-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.55rem;
+      color: #0b192c;
+    }
+
+    .about-trips-card__intro {
+      margin: 0 0 20px;
+      color: #475569;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .about-terms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .about-term-item {
+      background: #f6f6f7;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .about-term-item strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #0b192c;
+      font-size: 0.98rem;
+    }
+
+    .about-term-item p {
+      margin: 0;
+      color: #475569;
+      font-size: 0.92rem;
+      line-height: 1.58;
+    }
+
+    .about-cta-banner {
+      background: #fdfefe;
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 26px rgba(11, 25, 44, 0.14);
+    }
+
+    .about-cta-banner__copy {
+      max-width: 600px;
+    }
+
+    .about-cta-banner h3 {
+      margin: 0 0 6px;
+      font-size: 1.35rem;
+      color: #000000;
+    }
+
+    .about-cta-banner p {
+      margin: 0;
+      color: #000000;
+      font-size: 0.95rem;
+      line-height: 1.58;
+    }
+
+    .about-cta-banner__btns {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .site-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+     
+    }
+
+    .site-pill-btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .site-pill-btn--solid {
+      background: #0b192c;
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+    }
+
+    .site-pill-btn--outline {
+      background: transparent;
+      color: #000000;
+      border: 1.5px solid rgba(0, 0, 0, 0.75);
+    }
+
+    .site-pill-btn--outline:hover {
+      background: #0b192c;
+      color: #fcfcfc;
+      border-color: #000000;
+    }
+
+    @media (max-width: 860px) {
+      .about-profile-card,
+      .about-terms-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-photo-frame img {
+        max-height: 420px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .about-hero-banner {
+        padding: 32px 18px;
+      }
+
+      .about-main {
+        padding: 24px 18px 48px;
+      }
+
+      .about-profile-card,
+      .about-trips-card,
+      .about-cta-banner {
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="page-wrapper">
+    <!-- AUGŠĒJĀ IZVĒLNE -->
+    <header class="container navbar">
+      <div class="logo-text">GruzijaTours</div>
+      <div class="nav-right">
+        <nav class="menu">
+          <a href="index.html">Sākums</a>
+          <a href="par-mums.html">Par mums</a>
+          <a href="marsruti.html">Maršruti</a>
+          <a href="vietas.html">Apskaites vietas</a>
+          <a href="galerija.html">Galerija</a>
+        </nav>
 
-    <div class="page-wrapper">
-        
-        <!-- AUGŠĒJĀ IZVĒLNE (vienota ar pārējām lapām) -->
-        <header class="container navbar">
-            <div class="logo-text">GruzijaTours</div>
-            <div class="nav-right">
-                <nav class="menu">
-                    <a href="index.html">Sākums</a>
-                    <a href="par-mums.html">Par mums</a>
-                    <a href="marsruti.html">Maršruti</a>
-                    <a href="vietas.html">Apskates vietas</a>
-                    <a href="galerija.html">Galerija</a>
-                </nav>
-            <!-- VALODU PĀRSLĒDZĒJS -->
-<!-- VALODU PĀRSLĒDZĒJS (arklasi notranslate, lai Google netulkotu pogu nosaukumus) -->
-<div class="lang-switcher notranslate" style="display: flex; gap: 6px; align-items: center; margin-left: 15px;" translate="no">
-    <button onclick="changeLanguage('lv')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇱🇻</button>
-    <button onclick="changeLanguage('ru')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇷🇺</button>
-    <button onclick="changeLanguage('en')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇬🇧</button>
-</div>
-<div id="google_translate_element" style="position: absolute; left: -9999px; top: -9999px;"></div>
-<div id="google_translate_element" style="display: none;"></div>
-            </div>
-        </header>
+        <div class="lang-switcher notranslate" style="display: flex; gap: 6px; align-items: center; margin-left: 15px;" translate="no">
+          <button onclick="changeLanguage('lv')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇱🇻</button>
+          <button onclick="changeLanguage('ru')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇷🇺</button>
+          <button onclick="changeLanguage('en')" style="background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.3); padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;">🇬🇧</button>
+        </div>
+        <div id="google_translate_element" style="display: none;"></div>
+      </div>
+    </header>
 
-        <section class="about-irita" aria-label="Par mums">
-  <div class="about-irita__card">
-    <div class="about-irita__media">
-      <img
-        src="images/Irita.jpeg"
-        alt="Gide Irita ceļojumos pa Gruziju"
-        class="about-irita__img"
-      >
-    </div>
+    
 
-    <div class="about-irita__content">
-      <h2>Par mums</h2>
-      <p>
-        Sveiki! Mani sauc Irita, esmu dzimusi 1968. gadā un kopš 2021. gada dzīvoju Gruzijā.
-        Man patīk iepazīstināt ceļotājus ar Gruziju tā, lai brauciens būtu dzīvs, mierīgs
-        un ar īstu viesmīlību — bez steigas un pārlieku lieliem tūristu pūļiem, palīdzot
-        sajust valsts noskaņu un ikdienu.
-      </p>
-    </div>
+    <!-- SATURS UZ GAIŠĀ PAMATFONA -->
+    <main class="about-main">
+      <!-- PAR IRITU + VESELA BILDE BEZ APGRIEŠANAS -->
+      <section class="about-profile-card" aria-label="Par gidi Iritu">
+        <div class="about-photo-frame">
+          <img src="images/irita.jpeg" alt="Gide Irita ceļojumos pa Gruziju">
+        </div>
+        <div class="about-profile-text">
+          <h2>Irita</h2>
+          <p>
+            Sveiki! Mani sauc Irita, esmu dzimusi 1968. gadā un kopš 2021. gada dzīvoju Gruzijā. Man patīk iepazīstināt ceļotājus ar Gruziju tā, lai brauciens būtu dzīvs, mierīgs un ar īstu viesmīlību — bez steigas un pārlieku lieliem tūristu pūļiem, palīdzot sajust valsts noskaņu un ikdienu.
+          </p>
+        </div>
+      </section>
+
+      <!-- INFORMĀCIJA PAR CEĻOJUMIEM -->
+      <section class="about-trips-card" aria-label="Kā notiek ceļojumi">
+        <h2>Kā notiek ceļojumi</h2>
+        <p class="about-trips-card__intro">
+          Katru braucienu pielāgojam jūsu tempam, interesēm un gadalaikam — apvienojam Kaukāza kalnus, vēsturiskas vietas, vietējo virtuvi un nesteidzīgu atpūtu tā, lai ceļojums būtu ērts un pārdomāts no pirmās līdz pēdējai dienai.
+        </p>
+
+        <div class="about-terms-grid">
+          <div class="about-term-item">
+            <strong>Kas ir iekļauts</strong>
+            <p>
+              Transports maršruta laikā, naktsmītne un 2 ēdienreizes dienā. Atsevišķas ieejas biļetes apskates objektos nav iekļautas.
+            </p>
+          </div>
+
+          <div class="about-term-item">
+            <strong>Individuāls maršruts un cena</strong>
+            <p>
+              Nav vienādu fiksētu cenu — maršrutu un izmaksas saskaņojam personīgi pēc ceļotāju skaita, dienu skaita un vēlmēm.
+            </p>
+          </div>
+
+          <div class="about-term-item">
+            <strong>Bez priekšapmaksas</strong>
+            <p>
+              Nav iepriekšējas priekšapmaksas — norēķini notiek uz vietas skaidrā naudā EUR vai GEL.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOSLĒGUMA JOSLA AR POGĀM -->
+      <section class="about-cta-banner" aria-label="Pieteikšanās un maršruti">
+        <div class="about-cta-banner__copy">
+          <h3>Vēlies doties ceļā uz Gruziju?</h3>
+          <p>
+            Apskati maršrutus vai uzraksti mums WhatsApp — saskaņosim datumus, maršrutu un visas detaļas.
+          </p>
+        </div>
+
+        <div class="about-cta-banner__btns">
+          <a href="marsruti.html" class="site-pill-btn site-pill-btn--solid">Maršruti</a>
+          <a
+            href="https://wa.me/995574736764?text=Sveiki!%20V%C4%93los%20pieteikties%20ce%C4%BCojumam%20Gruzij%C4%81%20kop%C4%81%20ar%20Iritu."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="site-pill-btn site-pill-btn--outline"
+          >
+            Piesakies
+          </a>
+        </div>
+      </section>
+    </main>
   </div>
 
-<section class="container" style="padding: 24px 40px 64px;">
-  <!-- Lielāka informācija par to, kā notiek ceļojumi -->
-  <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 28px; margin-bottom: 24px; box-shadow: 0 6px 20px rgba(11, 25, 44, 0.05);">
-    <h3 style="margin: 0 0 12px; font-size: 1.5rem; color: #0b192c;">
-      Kā notiek ceļojumi kopā ar Iritu
-    </h3>
-    <p style="margin: 0 0 18px; color: #475569; line-height: 1.65; font-size: 0.98rem;">
-      Katru braucienu veidojam individuāli pēc jūsu tempu, interesēm un gadalaika — bez stingriem šabloniem un pārsteidzīgām pārbraucienu skrējieniem. Palīdzu savienot kalnus, vēsturi, vietējo ikdienu un mierīgu atpūtu vienā skaidrā maršrutā.
-    </p>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
-      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px;">
-        <strong style="display: block; color: #0b192c; margin-bottom: 6px; font-size: 0.98rem;">
-          Kas ir iekļauts
-        </strong>
-        <p style="margin: 0; color: #475569; line-height: 1.55; font-size: 0.92rem;">
-          Transports maršruta laikā, naktsmītne un 2 ēdienreizes dienā. Atsevišķas ieejas biļetes apskates objektos nav iekļautas.
-        </p>
-      </div>
-
-      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px;">
-        <strong style="display: block; color: #0b192c; margin-bottom: 6px; font-size: 0.98rem;">
-          Individuāls maršruts un cena
-        </strong>
-        <p style="margin: 0; color: #475569; line-height: 1.55; font-size: 0.92rem;">
-          Mums nav vienādu fiksētu cenu — maršrutu un izmaksas saskaņojam personīgi pēc ceļotāju skaita, dienu skaita un vēlmēm.
-        </p>
-      </div>
-
-      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px;">
-        <strong style="display: block; color: #0b192c; margin-bottom: 6px; font-size: 0.98rem;">
-          Bez priekšapmaksas
-        </strong>
-        <p style="margin: 0; color: #475569; line-height: 1.55; font-size: 0.92rem;">
-          Nav iepriekšējas priekšapmaksas — norēķini notiek uz vietas skaidrā naudā EUR vai GEL.
-        </p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Konteiners ar pamudinājuma tekstu un 2 pogām: Maršruti un Piesakies (WhatsApp) -->
-  <div style="background: #0b192c; color: #ffffff; border-radius: 18px; padding: 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; box-shadow: 0 10px 26px rgba(11, 25, 44, 0.14);">
-    <div style="max-width: 620px;">
-      <h3 style="margin: 0 0 8px; font-size: 1.4rem; color: #ffffff;">
-        Gatavs ieplānot savu ceļojumu uz Gruziju?
-      </h3>
-      <p style="margin: 0; color: #dbe5f2; line-height: 1.6; font-size: 0.96rem;">
-        Apskaties maršrutu idejas vai uzraksti mums pa tiešo WhatsApp — pastāsti par vēlamajiem datumiem un noskaņojumu, un piemeklēsim jums piemērotāko variantu.
-      </p>
-    </div>
-
-    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-      <a
-        href="marsruti.html"
-        style="display: inline-flex; align-items: center; justify-content: center; padding: 11px 22px; border-radius: 999px; background: #ffffff; color: #0b192c; text-decoration: none; font-weight: 600; font-size: 0.94rem; transition: transform 0.2s ease, background-color 0.2s ease;"
-        onmouseover="this.style.transform='translateY(-2px)'"
-        onmouseout="this.style.transform='translateY(0)'"
-      >
-        Maršruti
-      </a>
-
-      <a
-        href="https://wa.me/995XXXXXXXXX?text=Sveiki!%20V%C4%93los%20pieteikties%20ce%C4%BCojumam%20Gruzij%C4%81%20kop%C4%81%20ar%20Iritu."
-        target="_blank"
-        rel="noopener noreferrer"
-        style="display: inline-flex; align-items: center; justify-content: center; padding: 11px 22px; border-radius: 999px; background: transparent; color: #ffffff; border: 1.5px solid rgba(255, 255, 255, 0.75); text-decoration: none; font-weight: 600; font-size: 0.94rem; transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;"
-        onmouseover="this.style.transform='translateY(-2px)'; this.style.background='#ffffff'; this.style.color='#0b192c';"
-        onmouseout="this.style.transform='translateY(0)'; this.style.background='transparent'; this.style.color='#ffffff';"
-      >
-        Piesakies
-      </a>
-    </div>
-  </div>
-</section>
+  <script src="script.js"></script>
+</body>
+</html>
